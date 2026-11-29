@@ -44,6 +44,7 @@ derivatives are analytic. The default optimizer selection uses it.
 | `STATUS_STOPPED_BY_USER` | `monitor` returned `.true.` |
 | `STATUS_LINE_SEARCH_FAILED` | no acceptable step along the search direction |
 | `STATUS_INVALID_INPUT` | invalid problem or settings, or unsupported problem kind; see `message` |
+| `STATUS_SOLVER_FAILED` | algorithm-specific failure (e.g. incompatible constraints); see `message` |
 
 `n_fevals` and `n_gevals` count the evaluations requested by the optimizer.
 A finite-difference gradient counts as one gradient evaluation. The objective
@@ -52,4 +53,7 @@ calls it makes internally are not counted in `n_fevals`.
 ## Reentrancy
 
 Optimizers keep no global state, so an objective may itself call `minimize`
-(nested optimization).
+(nested optimization). The only exception is `LevenbergMarquardt`: MINPACK's
+callback has no user argument, so the wrapper keeps a module-level pointer
+that is saved and restored around each call. Nesting works, but it is not
+thread safe.

@@ -18,6 +18,9 @@ module ForTimize__status
    integer, public, parameter :: STATUS_INVALID_INPUT = 5
       !! The problem or the optimizer settings are invalid, or the
       !! optimizer does not support this kind of problem.
+   integer, public, parameter :: STATUS_SOLVER_FAILED = 6
+      !! The algorithm stopped without converging for an algorithm-specific
+      !! reason, explained in `OptimizeResult%message`.
 
    public :: status_message
 
@@ -43,6 +46,8 @@ contains
          msg = "Line search failed to find an acceptable step"
        case (STATUS_INVALID_INPUT)
          msg = "Invalid input"
+       case (STATUS_SOLVER_FAILED)
+         msg = "The solver failed"
        case default
          msg = "Unknown status"
       end select

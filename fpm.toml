@@ -18,4 +18,7 @@ source-form = "free"
 
 # External solvers are added here as pinned dependencies (tag or rev).
 [dependencies]
+lbfgsb = { git = "https://github.com/jacobwilliams/lbfgsb", rev = "ce1a9322016d6f31b652393e000a914b63af6fef" }
+minpack = { git = "https://github.com/fortran-lang/minpack", rev = "c0b5aea9fcd2b83865af921a7a7e881904f8d3c2" }
+slsqp = { git = "https://github.com/jacobwilliams/slsqp", tag = "1.6.2" }
 

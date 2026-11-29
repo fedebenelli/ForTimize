@@ -6,7 +6,7 @@ module ForTimize__evaluator
    !! per-iteration `monitor` call. Each call to `minimize` creates its own
    !! evaluator, so optimizers have no global state and are reentrant.
    use ForTimize__constants, only: pr
-   use ForTimize__problem, only: Problem
+   use ForTimize__problem, only: Problem, ConstrainedProblem, LeastSquaresProblem
    implicit none
    private
 
@@ -14,6 +14,10 @@ module ForTimize__evaluator
 
    type :: Evaluator
       class(Problem), pointer :: prob => null() !! Problem being optimized
+      class(LeastSquaresProblem), pointer :: ls => null()
+         !! Same problem, if it is a `LeastSquaresProblem`
+      class(ConstrainedProblem), pointer :: cp => null()
+         !! Same problem, if it is a `ConstrainedProblem`
       integer :: n_fevals = 0
          !! Objective evaluations requested by the optimizer
       integer :: n_gevals = 0
@@ -26,6 +30,10 @@ module ForTimize__evaluator
       procedure :: f => ev_f
       procedure :: grad => ev_grad
       procedure :: fg => ev_fg
+      procedure :: residuals => ev_residuals
+      procedure :: jacobian => ev_jacobian
+      procedure :: constraints => ev_constraints
+      procedure :: constraint_jacobians => ev_constraint_jacobians
       procedure :: report => ev_report
       procedure :: exhausted => ev_exhausted
    end type Evaluator
@@ -38,6 +46,12 @@ contains
       integer, intent(in) :: max_fevals
       self%prob => prob
       self%max_fevals = max_fevals
+      select type (prob)
+       class is (LeastSquaresProblem)
+         self%ls => prob
+       class is (ConstrainedProblem)
+         self%cp => prob
+      end select
    end subroutine ev_init
 
    recursive function ev_f(self, x) result(fx)
@@ -65,6 +79,46 @@ contains
       self%n_gevals = self%n_gevals + 1
       call self%prob%fg(x, f, g)
    end subroutine ev_fg
+
+   recursive subroutine ev_residuals(self, x, r)
+      !! Residuals of a `LeastSquaresProblem` (counted as an objective
+      !! evaluation).
+      class(Evaluator), intent(in out) :: self
+      real(pr), intent(in) :: x(:)
+      real(pr), intent(out) :: r(:)
+      self%n_fevals = self%n_fevals + 1
+      call self%ls%residuals(x, r)
+   end subroutine ev_residuals
+
+   recursive subroutine ev_jacobian(self, x, jac)
+      !! Jacobian of the residuals (counted as a gradient evaluation).
+      class(Evaluator), intent(in out) :: self
+      real(pr), intent(in) :: x(:)
+      real(pr), intent(out) :: jac(:, :)
+      self%n_gevals = self%n_gevals + 1
+      call self%ls%jacobian(x, jac)
+   end subroutine ev_jacobian
+
+   recursive subroutine ev_constraints(self, x, h, g)
+      !! Equality `h` and inequality `g` constraints. Problems that are not
+      !! a `ConstrainedProblem` have none.
+      class(Evaluator), intent(in out) :: self
+      real(pr), intent(in) :: x(:)
+      real(pr), intent(out) :: h(:), g(:)
+      if (.not. associated(self%cp)) return
+      if (self%cp%n_eq > 0) call self%cp%eq(x, h)
+      if (self%cp%n_ineq > 0) call self%cp%ineq(x, g)
+   end subroutine ev_constraints
+
+   recursive subroutine ev_constraint_jacobians(self, x, jh, jg)
+      !! Jacobians of the equality (`jh`) and inequality (`jg`) constraints.
+      class(Evaluator), intent(in out) :: self
+      real(pr), intent(in) :: x(:)
+      real(pr), intent(out) :: jh(:, :), jg(:, :)
+      if (.not. associated(self%cp)) return
+      if (self%cp%n_eq > 0) call self%cp%eq_jac(x, jh)
+      if (self%cp%n_ineq > 0) call self%cp%ineq_jac(x, jg)
+   end subroutine ev_constraint_jacobians
 
    recursive logical function ev_report(self, iter, x, fx) result(stop)
       !! Forward the iteration to `Problem%monitor`. Returns `.true.` if the

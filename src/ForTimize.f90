@@ -50,5 +50,8 @@ module ForTimize
    use ForTimize__minimize, only: minimize, default_optimizer
    use ForTimize__unconstrained
    use ForTimize__scalar
+   use ForTimize__bounded
+   use ForTimize__constrained
+   use ForTimize__least_squares
    implicit none
 end module ForTimize

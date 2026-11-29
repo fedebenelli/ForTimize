@@ -129,7 +129,7 @@ contains
       rosen%lb = [0._pr, 0._pr, 0._pr]
       rosen%ub = [1._pr, 1._pr, 1._pr]
       call minimize(rosen, x, res)
-      call check(res%status == STATUS_INVALID_INPUT, "no default optimizer for bounds yet")
+      call check(res%status == STATUS_INVALID_INPUT, "bounds of the wrong size are rejected")
 
       nm%step = [1._pr]
       deallocate (rosen%lb, rosen%ub)
