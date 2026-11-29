@@ -1,6 +1,6 @@
 name = "ForTimize"
 version = "0.1.0"
-license = "license"
+license = "MPL-2.0"
 author = "Federico E. Benelli"
 maintainer = "fedebenelli@outlook.com"
 copyright = "Copyright 2024, Federico E. Benelli"
@@ -16,6 +16,6 @@ implicit-typing = false
 implicit-external = false
 source-form = "free"
 
+# External solvers are added here as pinned dependencies (tag or rev).
 [dependencies]
-NumDiff = { git="https://github.com/jacobwilliams/NumDiff.git" }
 

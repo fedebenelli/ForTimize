@@ -1,30 +1,79 @@
 module ForTimize__minimize
+   !! Entry point `minimize` with automatic optimizer selection.
    use ForTimize__constants, only: pr
-   use ForTimize__base, only: Optimizer, objective_function
-   use ForTimize__gradient_free_nelder_mead, only: NelderMead
+   use ForTimize__status, only: STATUS_INVALID_INPUT
+   use ForTimize__problem, only: Problem, ConstrainedProblem
+   use ForTimize__result, only: OptimizeResult
+   use ForTimize__optimizer, only: Optimizer
+   use ForTimize__unconstrained_nelder_mead, only: NelderMead
+   use ForTimize__unconstrained_lbfgs, only: LBFGS
+   use ForTimize__scalar_brent, only: Brent
    implicit none
+   private
+
+   public :: minimize, default_optimizer
+
 contains
-   subroutine minimize(f, x, y, optim, data)
-      !! Minimize the objective function f.
-      !! If no optimizer is provided, the Nelder-Mead algorithm will be used
-      !! as default.
-      procedure(objective_function) :: f 
-         !! Objective function
-      real(pr), intent(in out) :: x(:) 
-         !! Vector of parameters
-      real(pr), intent(out) :: y 
-         !! Function value after optimization
-      class(Optimizer), optional :: optim 
-         !! Optimizing algorithm
-      class(*), optional, target, intent(in out) :: data 
-         !! Optional data to be passed to the objective function
 
-      type(NelderMead) :: nmopt
+   recursive subroutine minimize(prob, x, res, opt)
+      !! Minimize `prob` starting from `x`. On exit `x` is the best point.
+      !!
+      !! If `opt` is not given a suitable one is chosen with
+      !! `default_optimizer`.
+      class(Problem), target, intent(in out) :: prob !! Problem to minimize
+      real(pr), intent(in out) :: x(:) !! Initial guess and final point
+      type(OptimizeResult), intent(out) :: res !! Optimization result
+      class(Optimizer), optional, intent(in out) :: opt
+         !! Optimizer to use
 
-      if (present(optim)) then
-         call optim%optimize(f, X, Y, data)
-      else
-         call nmopt%optimize(f, X, Y, data)
+      class(Optimizer), allocatable :: chosen
+
+      if (present(opt)) then
+         call opt%minimize(prob, x, res)
+         return
       end if
+
+      call default_optimizer(prob, size(x), chosen)
+      if (.not. allocated(chosen)) then
+         res%status = STATUS_INVALID_INPUT
+         res%message = "No default optimizer is available yet for this kind of problem"
+         res%x = x
+         return
+      end if
+      call chosen%minimize(prob, x, res)
    end subroutine minimize
+
+   subroutine default_optimizer(prob, n, opt)
+      !! Choose an optimizer suited to `prob` with `n` variables. `opt` is
+      !! left unallocated if there is none.
+      !!
+      !! - 1-D with bounds: `Brent`
+      !! - unconstrained with an analytic gradient, or more than
+      !!   `nelder_mead_max_n` variables: `LBFGS`
+      !! - other unconstrained problems: `NelderMead`
+      class(Problem), intent(in) :: prob
+      integer, intent(in) :: n
+      class(Optimizer), allocatable, intent(out) :: opt
+
+      integer, parameter :: nelder_mead_max_n = 10
+
+      ! TODO: bounded (L-BFGS-B / BOBYQA), constrained (SLSQP) and
+      !       least squares (Levenberg-Marquardt) defaults as those
+      !       optimizers are added.
+      select type (prob)
+       class is (ConstrainedProblem)
+         if (prob%n_constraints() > 0) return
+      end select
+
+      if (prob%has_bounds()) then
+         if (n == 1) allocate (Brent :: opt)
+         return
+      end if
+
+      if (prob%has_gradient() .or. n > nelder_mead_max_n) then
+         allocate (LBFGS :: opt)
+      else
+         allocate (NelderMead :: opt)
+      end if
+   end subroutine default_optimizer
 end module ForTimize__minimize

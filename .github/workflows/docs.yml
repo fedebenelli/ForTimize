@@ -1,48 +1,43 @@
 name: Build and Deploy Documentation
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   documentation:
-    runs-on: ubuntu-22.04
-
-    env:
-      FC: gfortran
-      GCC_V: 12
+    runs-on: ubuntu-latest
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
-    - name: Install Dependencies Ubuntu
+    - name: Install Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt install -y gfortran-${GCC_V} python3-dev graphviz
-        sudo pip install ford markdown
+        sudo apt-get install -y gfortran graphviz
+        pip install ford
 
-    - name: Build Developer Documentation
-      run: |
-        ford ford.md
+    - name: Build documentation
+      run: ford ford.md
 
-    - name: Upload Documentation
-      uses: actions/upload-artifact@v2
+    - name: Upload documentation
+      uses: actions/upload-artifact@v4
       with:
         name: documentation
         path: doc/ford_site
         if-no-files-found: error
 
-    - name: Broken Link Check
-      if: ${{ github.ref == 'refs/heads/main'}}
-      uses: technote-space/broken-link-checker-action@v1
+    - name: Deploy API documentation
+      uses: JamesIves/github-pages-deploy-action@v4
+      if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
       with:
-        TARGET: file://${{ github.workspace }}/ford_site/index.html
-        RECURSIVE: true
-        ASSIGNEES: ${{ github.actor }}
-
-    - name: Deploy API Documentation
-      uses: JamesIves/github-pages-deploy-action@4.1.0
-      if: ${{ github.event_name == 'push'  &&  github.ref == 'refs/heads/main' }}
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
         branch: gh-pages
         folder: doc/ford_site

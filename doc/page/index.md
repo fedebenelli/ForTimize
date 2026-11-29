@@ -1,0 +1,55 @@
+---
+title: User guide
+---
+
+# User guide
+
+## Problem types
+
+| Type | Implement | Solved by |
+|---|---|---|
+| `Problem` | `f(self, x)` | every optimizer |
+| `Problem` with `lb`/`ub` set | `f`, bounds | optimizers with `Capabilities%bounds` |
+| `ConstrainedProblem` | `f`, `eq`, `ineq`, `n_eq`, `n_ineq` | optimizers with `Capabilities%constraints` |
+| `LeastSquaresProblem` | `residuals(self, x, r)`, `m` | every optimizer; least-squares methods use the residuals directly |
+
+The data of the problem are components of the user's type. All procedures
+receive `self` with `intent(in out)`, so a problem may also keep caches or
+counters.
+
+## Derivatives
+
+Derivatives that are not overridden are computed by finite differences:
+
+- central differences with relative step \(\epsilon^{1/3}\),
+- one-sided differences with relative step \(\epsilon^{1/2}\) next to a bound,
+  so the objective is never evaluated outside `[lb, ub]`.
+
+The routines are public (`fd_gradient`, `fd_residuals_jacobian`,
+`fd_eq_jacobian`, `fd_ineq_jacobian`). They can be called to check an
+analytic derivative, or from an override that is analytic only in some cases.
+
+Override `has_gradient` (or `has_jacobian`) to return `.true.` when the
+derivatives are analytic. The default optimizer selection uses it.
+
+## Results and status codes
+
+`minimize` returns an `OptimizeResult`:
+
+| Status | Meaning |
+|---|---|
+| `STATUS_CONVERGED` | a convergence criterion was met (`success = .true.`) |
+| `STATUS_MAX_ITER` | `max_iter` reached |
+| `STATUS_MAX_FEVALS` | `max_fevals` reached |
+| `STATUS_STOPPED_BY_USER` | `monitor` returned `.true.` |
+| `STATUS_LINE_SEARCH_FAILED` | no acceptable step along the search direction |
+| `STATUS_INVALID_INPUT` | invalid problem or settings, or unsupported problem kind; see `message` |
+
+`n_fevals` and `n_gevals` count the evaluations requested by the optimizer.
+A finite-difference gradient counts as one gradient evaluation. The objective
+calls it makes internally are not counted in `n_fevals`.
+
+## Reentrancy
+
+Optimizers keep no global state, so an objective may itself call `minimize`
+(nested optimization).

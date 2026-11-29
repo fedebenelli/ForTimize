@@ -7,7 +7,7 @@ author_description: PhD candidate - Phase Equilibria Modelling
 email: federico.benelli@mi.unc.edu.ar
 github: https://github.com/fedebenelli
 src_dir: src
-exclude_dir: test doc src/adiff/hyperdual.f90 src/adiff/autodiff_api/tapenade
+exclude_dir: test doc wip
 output_dir: doc/ford_site
 preprocessor: gfortran -E
 display: public
@@ -26,7 +26,6 @@ md_extensions: markdown.extensions.toc
 graph: false
 license: MPL
 page_dir: doc/page
-media_dir: doc/media
 ---
 
 [TOC]

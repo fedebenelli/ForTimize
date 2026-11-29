@@ -1,0 +1,85 @@
+module ForTimize__evaluator
+   !! Wrapper around a `Problem` used by the optimizers.
+   !!
+   !! Optimizers evaluate the problem only through an `Evaluator`. It counts
+   !! evaluations, enforces the evaluation budget and forwards the
+   !! per-iteration `monitor` call. Each call to `minimize` creates its own
+   !! evaluator, so optimizers have no global state and are reentrant.
+   use ForTimize__constants, only: pr
+   use ForTimize__problem, only: Problem
+   implicit none
+   private
+
+   public :: Evaluator
+
+   type :: Evaluator
+      class(Problem), pointer :: prob => null() !! Problem being optimized
+      integer :: n_fevals = 0
+         !! Objective evaluations requested by the optimizer
+      integer :: n_gevals = 0
+         !! Gradient evaluations requested by the optimizer (finite-difference
+         !! gradients count as one gradient evaluation)
+      integer :: max_fevals = huge(1) !! Evaluation budget
+      logical :: stop_requested = .false. !! The monitor asked to stop
+   contains
+      procedure :: init => ev_init
+      procedure :: f => ev_f
+      procedure :: grad => ev_grad
+      procedure :: fg => ev_fg
+      procedure :: report => ev_report
+      procedure :: exhausted => ev_exhausted
+   end type Evaluator
+
+contains
+
+   subroutine ev_init(self, prob, max_fevals)
+      class(Evaluator), intent(out) :: self
+      class(Problem), target, intent(in out) :: prob
+      integer, intent(in) :: max_fevals
+      self%prob => prob
+      self%max_fevals = max_fevals
+   end subroutine ev_init
+
+   recursive function ev_f(self, x) result(fx)
+      class(Evaluator), intent(in out) :: self
+      real(pr), intent(in) :: x(:)
+      real(pr) :: fx
+      self%n_fevals = self%n_fevals + 1
+      fx = self%prob%f(x)
+   end function ev_f
+
+   recursive subroutine ev_grad(self, x, g)
+      class(Evaluator), intent(in out) :: self
+      real(pr), intent(in) :: x(:)
+      real(pr), intent(out) :: g(:)
+      self%n_gevals = self%n_gevals + 1
+      call self%prob%grad(x, g)
+   end subroutine ev_grad
+
+   recursive subroutine ev_fg(self, x, f, g)
+      class(Evaluator), intent(in out) :: self
+      real(pr), intent(in) :: x(:)
+      real(pr), intent(out) :: f
+      real(pr), intent(out) :: g(:)
+      self%n_fevals = self%n_fevals + 1
+      self%n_gevals = self%n_gevals + 1
+      call self%prob%fg(x, f, g)
+   end subroutine ev_fg
+
+   recursive logical function ev_report(self, iter, x, fx) result(stop)
+      !! Forward the iteration to `Problem%monitor`. Returns `.true.` if the
+      !! optimizer must stop.
+      class(Evaluator), intent(in out) :: self
+      integer, intent(in) :: iter
+      real(pr), intent(in) :: x(:)
+      real(pr), intent(in) :: fx
+      if (self%prob%monitor(iter, x, fx)) self%stop_requested = .true.
+      stop = self%stop_requested
+   end function ev_report
+
+   logical function ev_exhausted(self)
+      !! `.true.` once the evaluation budget is used up.
+      class(Evaluator), intent(in) :: self
+      ev_exhausted = self%n_fevals >= self%max_fevals
+   end function ev_exhausted
+end module ForTimize__evaluator

@@ -2,103 +2,168 @@
 
 [![Fortran](https://img.shields.io/badge/Fortran-734f96?logo=fortran&style=flat)](https://fortran-lang.org)
 [![fpm](https://img.shields.io/badge/fpm-Fortran_package_manager-734f96)](https://fpm.fortran-lang.org)
-[![Documentation](https://img.shields.io/badge/ford-Documentation%20-blueviolet.svg)](https://ipqa-research.github.io/yaeos/)
-[![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](https://github.com/fedebenelli/ForTimize/blob/main/LICENSE)
+[![Documentation](https://img.shields.io/badge/ford-Documentation%20-blueviolet.svg)](https://fedebenelli.github.io/ForTimize/)
+[![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](https://github.com/fedebenelli/ForTimize/blob/master/LICENSE)
 [![CI](https://github.com/fedebenelli/ForTimize/actions/workflows/CI.yml/badge.svg)](https://github.com/fedebenelli/ForTimize/actions/workflows/CI.yml)
 [![codecov](https://codecov.io/gh/fedebenelli/ForTimize/graph/badge.svg?token=IDJYKV8XK6)](https://codecov.io/gh/fedebenelli/ForTimize)
 
-
-General API for optimizing routines
+One API for optimization in Fortran.
 
 ## Motivation
-Fortran has a huge ecosystem in optimization libraries, but they are dispersed
-with different APIs and different ways to define objective functions. This
-library aims to standarize the way to call optimization functions to ease the
-process of selecting algorithms to optimize problems.
+Fortran has a huge ecosystem of optimization libraries, but they are
+scattered, with different APIs and different ways to define the objective
+function. ForTimize defines a problem once and solves it with any algorithm
+that supports it, so switching algorithms is a one-line change.
 
 ## Disclaimer
-This is still a prototype project so big changes can happen
+This is still a prototype, so the API can change.
 
-## Examples
-For examples of usage check the `examples` directory.
+## Usage
 
-## Objective function definition.
-The objective function that should be minimized must have the following
-interface
+Add it to your `fpm.toml`:
+
+```toml
+[dependencies]
+ForTimize = { git = "https://github.com/fedebenelli/ForTimize" }
+```
+
+### Define the problem
+A problem is a derived type that extends `Problem` and implements the
+objective `f`. Any data the objective needs are components of the type.
 
 ```fortran
-module my_objective
-    use ForTimize, only: pr
+module my_problem
+   use ForTimize, only: pr, Problem
+   implicit none
+
+   type, extends(Problem) :: Rosenbrock
+      real(pr) :: a = 1, b = 100
+   contains
+      procedure :: f
+   end type
 
 contains
 
-    subroutine foo(X, F, dF, data)
-        real(pr), intent(in) :: x(:)
-            !! Vector of parameters to optimize
-        real(pr), intent(out) :: F 
-            !! Value of the objetive function after optimization.
-        real(pr), optional, intent(out) :: dF(:) !!
-            !! Optional gradient.
-        class(*), optional, intent(in out) :: data
-            !! Special data that the function could use.
-
-        F = sum(x+2)**2
-    end subroutine
+   function f(self, x) result(fx)
+      class(Rosenbrock), intent(in out) :: self
+      real(pr), intent(in) :: x(:)
+      real(pr) :: fx
+      fx = (self%a - x(1))**2 + self%b * (x(2) - x(1)**2)**2
+   end function
 end module
 ```
 
-Then the objective function can be optimized with:
+Optionally the type can override:
+
+| Procedure | Purpose | Default |
+|---|---|---|
+| `grad(self, x, g)` + `has_gradient(self)` | analytic gradient | finite differences (`fd_gradient`) |
+| `fg(self, x, f, g)` | objective and gradient together | calls `f` and `grad` |
+| `monitor(self, iter, x, fx)` | follow the progress, return `.true.` to stop | does nothing |
+
+Bounds are set with the `lb` and `ub` components.
+
+Other kinds of problems extend:
+
+- `ConstrainedProblem`: set `n_eq` and `n_ineq` and implement `eq(self, x, h)`
+  (\(h(x) = 0\)) and `ineq(self, x, g)` (\(g(x) \le 0\)).
+- `LeastSquaresProblem`: set `m` and implement `residuals(self, x, r)`.
+  The objective \(\frac{1}{2}\|r\|^2\) and its gradient come from the
+  residuals.
+
+### Solve it
 
 ```fortran
 program main
-    use ForTimize, only: pr, minimize
-    use my_objective, only: foo
+   use ForTimize, only: pr, minimize, OptimizeResult, NelderMead
+   use my_problem, only: Rosenbrock
+   implicit none
 
-    real(pr) :: x(3), F
+   type(Rosenbrock) :: prob
+   type(NelderMead) :: nm
+   type(OptimizeResult) :: res
+   real(pr) :: x(2)
 
-    ! Initial guess
-    x = [1, 2, 5]
+   x = [-1.2_pr, 1._pr]
+   call minimize(prob, x, res)       ! a suitable optimizer is chosen
 
-    ! Minimize uses the Nelder-Mead algorithm as a default    
-    call minimize(foo, x, F)
-    
-    ! Print results
-    print *, x
-    print *, F
+   x = [-1.2_pr, 1._pr]
+   nm%ftol = 1e-10_pr
+   call minimize(prob, x, res, nm)   ! or give one explicitly
+   call res%print()
 end program
-
 ```
 
-## How to include new algorithms
-All the optimization algorithms should `extend` the Abstract type `Optimizer`, 
-which ensures that the `optimize` method is respected.
+On exit `x` holds the solution. `res` (`OptimizeResult`) also has `f`,
+`status` (`STATUS_*` constants), `success`, `message`, `n_iter`, `n_fevals`
+and `n_gevals`. All optimizers share the settings `max_iter`, `max_fevals`,
+`ftol`, `xtol` and `gtol`.
+
+If an optimizer cannot solve the problem (for example, the problem has bounds
+and the optimizer does not support them) `minimize` returns
+`STATUS_INVALID_INPUT` with an explanation in `res%message`.
+
+More examples are in the `example` directory (`fpm run --example <name>`).
+
+## Optimizers
+
+| Optimizer | Problems | Derivatives |
+|---|---|---|
+| `NelderMead` | unconstrained | none |
+| `GradientDescent` | unconstrained | gradient |
+| `BFGS` | unconstrained, small/medium size | gradient |
+| `LBFGS` | unconstrained, any size | gradient |
+| `Brent` | 1-D, bounded | none |
+| `GoldenSection` | 1-D, bounded, also non-smooth | none |
+
+"Gradient" means the optimizer uses it: the gradient is computed by finite
+differences when the problem does not provide an analytic one.
+
+When no optimizer is given, `minimize` chooses one:
+
+| Problem | Optimizer |
+|---|---|
+| 1-D with bounds | `Brent` |
+| analytic gradient, or more than 10 variables | `LBFGS` |
+| other unconstrained problems | `NelderMead` |
+
+Planned: L-BFGS-B, Levenberg-Marquardt, SLSQP, Powell's methods (BOBYQA,
+COBYLA, ...), and global methods (PSO, differential evolution, genetic
+algorithms, simulated annealing, multistart).
+
+## How to add an algorithm
+Extend `Optimizer` and implement `solve` and `capabilities`. `solve`
+evaluates the problem only through the `Evaluator` it receives, which counts
+evaluations and forwards the user monitor. It must leave the best point in
+`x` and set `res%f`, `res%n_iter` and `res%status`.
 
 ```fortran
 module my_new_optimizer
-    use ForTimize__constants, only: pr
-    use ForTimize__core, only: Optimizer, objective_function
+   use ForTimize, only: pr, Optimizer, Capabilities, Evaluator, &
+      OptimizeResult, STATUS_CONVERGED
+   implicit none
 
-    type, extends(Optimizer) :: MyNewAlgorithm
-    contains
-        procedure :: optimize => optimizer_implementation
-    end type
+   type, extends(Optimizer) :: MyAlgorithm
+   contains
+      procedure :: solve
+      procedure :: capabilities
+   end type
 
 contains
 
-    subroutine optimizer_implementation(self, foo, X, F, data)
-        class(Optimizer), intent(in out) :: self 
-            !! Optimizer object
-        procedure(objective_function) :: foo 
-            !! Objective function to minimize
-        real(pr), intent(in out) :: X(:) 
-            !! Vector of parameters
-        real(pr), intent(out) :: F 
-            !! Function value after optimization
-        class(*), optional, target, intent(in out) :: data 
-            !! Optional data that could be useful for the function
+   function capabilities(self) result(caps)
+      class(MyAlgorithm), intent(in) :: self
+      type(Capabilities) :: caps
+      caps%bounds = .true.  ! what the algorithm supports
+   end function
 
-        ! Optimizer procedures here.
-    end subroutine
+   recursive subroutine solve(self, ev, x, res)
+      class(MyAlgorithm), intent(in out) :: self
+      type(Evaluator), intent(in out) :: ev
+      real(pr), intent(in out) :: x(:)
+      type(OptimizeResult), intent(in out) :: res
+      ! ... use ev%f(x), ev%grad(x, g), ev%report(iter, x, f), ev%exhausted()
+      res%status = STATUS_CONVERGED
+   end subroutine
+end module
 ```
-
-
