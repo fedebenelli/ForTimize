@@ -102,7 +102,7 @@ contains
       x = [-1.2_pr, 1._pr]
       call minimize(prob, x, res)
       call check(res%success, "default derivative-free optimizer converges")
-      call check(res%solver == "NelderMead", "default small derivative-free optimizer is NelderMead")
+      call check(res%solver == "BOBYQA", "default derivative-free optimizer is BOBYQA")
    end subroutine default_optimizer
 
    subroutine validation()

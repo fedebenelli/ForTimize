@@ -53,7 +53,8 @@ calls it makes internally are not counted in `n_fevals`.
 ## Reentrancy
 
 Optimizers keep no global state, so an objective may itself call `minimize`
-(nested optimization). The only exception is `LevenbergMarquardt`: MINPACK's
-callback has no user argument, so the wrapper keeps a module-level pointer
-that is saved and restored around each call. Nesting works, but it is not
-thread safe.
+(nested optimization). The exceptions are `LevenbergMarquardt` and the PRIMA
+methods (`BOBYQA`, `NEWUOA`, `UOBYQA`, `COBYLA`): their upstream callbacks
+have no user argument, so the wrappers keep a module-level pointer that is
+saved and restored around each call. Nesting works, but they are not thread
+safe.

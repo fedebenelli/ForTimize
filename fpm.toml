@@ -21,4 +21,5 @@ source-form = "free"
 lbfgsb = { git = "https://github.com/jacobwilliams/lbfgsb", rev = "ce1a9322016d6f31b652393e000a914b63af6fef" }
 minpack = { git = "https://github.com/fortran-lang/minpack", rev = "c0b5aea9fcd2b83865af921a7a7e881904f8d3c2" }
 slsqp = { git = "https://github.com/jacobwilliams/slsqp", tag = "1.6.2" }
+prima = { git = "https://github.com/fedebenelli/prima", rev = "923724cda20fa07c5a58e8e37ceba36ea4eeba7b" }  # libprima/prima + fpm.toml
 

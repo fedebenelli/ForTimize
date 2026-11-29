@@ -11,6 +11,7 @@ module ForTimize__minimize
    use ForTimize__bounded_lbfgsb, only: LBFGSB
    use ForTimize__constrained_slsqp, only: SLSQP
    use ForTimize__least_squares_levenberg_marquardt, only: LevenbergMarquardt
+   use ForTimize__derivative_free_prima, only: BOBYQA
    implicit none
    private
 
@@ -52,17 +53,15 @@ contains
       !!
       !! - nonlinear constraints: `SLSQP`
       !! - 1-D with bounds: `Brent`
-      !! - other problems with bounds: `LBFGSB`
+      !! - bounds and an analytic gradient: `LBFGSB`
+      !! - bounds, no analytic gradient: `BOBYQA`
       !! - least squares (at least as many residuals as variables):
       !!   `LevenbergMarquardt`
-      !! - unconstrained with an analytic gradient, or more than
-      !!   `nelder_mead_max_n` variables: `LBFGS`
-      !! - other unconstrained problems: `NelderMead`
+      !! - unconstrained with an analytic gradient: `LBFGS`
+      !! - unconstrained without one: `BOBYQA` (`NelderMead` if 1-D)
       class(Problem), intent(in) :: prob
       integer, intent(in) :: n
       class(Optimizer), allocatable, intent(out) :: opt
-
-      integer, parameter :: nelder_mead_max_n = 10
 
       select type (prob)
        class is (ConstrainedProblem)
@@ -75,8 +74,10 @@ contains
       if (prob%has_bounds()) then
          if (n == 1) then
             allocate (Brent :: opt)
-         else
+         else if (prob%has_gradient()) then
             allocate (LBFGSB :: opt)
+         else
+            allocate (BOBYQA :: opt)
          end if
          return
       end if
@@ -89,8 +90,10 @@ contains
          end if
       end select
 
-      if (prob%has_gradient() .or. n > nelder_mead_max_n) then
+      if (prob%has_gradient()) then
          allocate (LBFGS :: opt)
+      else if (n > 1) then
+         allocate (BOBYQA :: opt)
       else
          allocate (NelderMead :: opt)
       end if

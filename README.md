@@ -118,6 +118,10 @@ More examples are in the `example` directory (`fpm run --example <name>`).
 | `LBFGSB` | bounds | gradient |
 | `SLSQP` | bounds, equality and inequality constraints | gradient, constraint Jacobians |
 | `LevenbergMarquardt` | least squares (`m >= n`) | Jacobian of the residuals |
+| `BOBYQA` | unconstrained or bounds | none |
+| `NEWUOA` | unconstrained | none |
+| `UOBYQA` | unconstrained, small size | none |
+| `COBYLA` | bounds, equality and inequality constraints | none |
 
 "Gradient" means the optimizer uses it: the gradient is computed by finite
 differences when the problem does not provide an analytic one.
@@ -128,14 +132,14 @@ When no optimizer is given, `minimize` chooses one:
 |---|---|
 | nonlinear constraints | `SLSQP` |
 | 1-D with bounds | `Brent` |
-| other problems with bounds | `LBFGSB` |
+| bounds, analytic gradient | `LBFGSB` |
+| bounds, no analytic gradient | `BOBYQA` |
 | least squares | `LevenbergMarquardt` |
-| analytic gradient, or more than 10 variables | `LBFGS` |
-| other unconstrained problems | `NelderMead` |
+| unconstrained, analytic gradient | `LBFGS` |
+| unconstrained, no analytic gradient | `BOBYQA` (`NelderMead` if 1-D) |
 
-Planned: Powell's derivative-free methods (BOBYQA, COBYLA, ...), and global
-methods (PSO, differential evolution, genetic algorithms, simulated
-annealing, multistart).
+Planned: global methods (PSO, differential evolution, genetic algorithms,
+simulated annealing, multistart), and linear constraints (LINCOA).
 
 ### Credits
 Some optimizers wrap established implementations, fetched by fpm as
@@ -146,6 +150,7 @@ dependencies:
 | `LBFGSB` | [jacobwilliams/lbfgsb](https://github.com/jacobwilliams/lbfgsb) | BSD-3 |
 | `SLSQP` | [jacobwilliams/slsqp](https://github.com/jacobwilliams/slsqp) | BSD-3 |
 | `LevenbergMarquardt` | [fortran-lang/minpack](https://github.com/fortran-lang/minpack) | MIT |
+| `BOBYQA`, `NEWUOA`, `UOBYQA`, `COBYLA` | [libprima/prima](https://github.com/libprima/prima) (fpm-packaged fork) | BSD-3 |
 
 `NelderMead` is adapted from John Burkardt's
 [ASA047](https://people.math.sc.edu/Burkardt/f_src/asa047/asa047.html)

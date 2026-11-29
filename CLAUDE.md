@@ -47,4 +47,6 @@ Phases 0–3 of the roadmap are done:
 
 Some upstream behaviour matters when wrapping: slsqp's `initialize` resets the whole extended object, so set custom components after calling it; and `lmder` makes one extra progress call (`iflag = 0`) when it terminates.
 
-Next are Powell's derivative-free methods (PRIMA, or PowellOpt as a fallback), then the global methods. A scipy-like higher-level convenience layer on top of the OO API is a possible later addition. `wip/pso.f90` is an unfinished PSO written against the old API and is not part of the build.
+Phase 4 added PRIMA's `BOBYQA`, `NEWUOA`, `UOBYQA` and `COBYLA` (`src/derivative_free/prima.f90`), using the same saved-and-restored context pointer as `lmder`. PRIMA has no `fpm.toml` of its own, so it comes from a fork that adds one; the fork exposes `fortran/{common,bobyqa,...}` through directory symlinks in `fpm/src`, because upstream also contains duplicate modules under `classical/` and `tests/`. PRIMA's callback is called with `tr = 0` before the first iteration. COBYLA only takes `c(x) <= 0`, so each equality is passed as two inequalities. LINCOA is not wrapped, because the API has no linear constraints yet.
+
+Next are the global methods (Phase 5). A scipy-like higher-level convenience layer on top of the OO API is a possible later addition. `wip/pso.f90` is an unfinished PSO written against the old API and is not part of the build.

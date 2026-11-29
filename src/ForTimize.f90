@@ -53,5 +53,6 @@ module ForTimize
    use ForTimize__bounded
    use ForTimize__constrained
    use ForTimize__least_squares
+   use ForTimize__derivative_free
    implicit none
 end module ForTimize
