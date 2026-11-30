@@ -23,3 +23,5 @@ minpack = { git = "https://github.com/fortran-lang/minpack", rev = "c0b5aea9fcd2
 slsqp = { git = "https://github.com/jacobwilliams/slsqp", tag = "1.6.2" }
 prima = { git = "https://github.com/fedebenelli/prima", rev = "923724cda20fa07c5a58e8e37ceba36ea4eeba7b" }  # libprima/prima + fpm.toml
 
+pikaia = { git = "https://github.com/jacobwilliams/pikaia", tag = "2.0.0" }
+simulated-annealing = { git = "https://github.com/jacobwilliams/simulated-annealing", tag = "2.1.0" }

@@ -122,6 +122,11 @@ More examples are in the `example` directory (`fpm run --example <name>`).
 | `NEWUOA` | unconstrained | none |
 | `UOBYQA` | unconstrained, small size | none |
 | `COBYLA` | bounds, equality and inequality constraints | none |
+| `DifferentialEvolution` | global, finite bounds | none |
+| `ParticleSwarm` | global, finite bounds | none |
+| `GeneticAlgorithm` | global, finite bounds | none |
+| `SimulatedAnnealing` | global, finite bounds | none |
+| `MultiStart` | global, finite bounds; whatever its local optimizer solves (by default also constraints) | those of the local optimizer |
 
 "Gradient" means the optimizer uses it: the gradient is computed by finite
 differences when the problem does not provide an analytic one.
@@ -138,8 +143,19 @@ When no optimizer is given, `minimize` chooses one:
 | unconstrained, analytic gradient | `LBFGS` |
 | unconstrained, no analytic gradient | `BOBYQA` (`NelderMead` if 1-D) |
 
-Planned: global methods (PSO, differential evolution, genetic algorithms,
-simulated annealing, multistart), and linear constraints (LINCOA).
+The global optimizers are never chosen automatically. They search the box
+given by `lb` and `ub` (the initial `x` is one of their starting points), take
+a `seed` (fixed by default, so runs are reproducible), and by default refine
+their best point with a local optimizer (`polish`, `local`):
+
+```fortran
+type(DifferentialEvolution) :: de
+prob%lb = [-5, -5]
+prob%ub = [5, 5]
+call minimize(prob, x, res, de)
+```
+
+Planned: linear constraints (LINCOA).
 
 ### Credits
 Some optimizers wrap established implementations, fetched by fpm as
@@ -151,6 +167,8 @@ dependencies:
 | `SLSQP` | [jacobwilliams/slsqp](https://github.com/jacobwilliams/slsqp) | BSD-3 |
 | `LevenbergMarquardt` | [fortran-lang/minpack](https://github.com/fortran-lang/minpack) | MIT |
 | `BOBYQA`, `NEWUOA`, `UOBYQA`, `COBYLA` | [libprima/prima](https://github.com/libprima/prima) (fpm-packaged fork) | BSD-3 |
+| `GeneticAlgorithm` | [jacobwilliams/pikaia](https://github.com/jacobwilliams/pikaia) | BSD-3 |
+| `SimulatedAnnealing` | [jacobwilliams/simulated-annealing](https://github.com/jacobwilliams/simulated-annealing) | BSD-3 |
 
 `NelderMead` is adapted from John Burkardt's
 [ASA047](https://people.math.sc.edu/Burkardt/f_src/asa047/asa047.html)

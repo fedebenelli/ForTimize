@@ -75,12 +75,14 @@ contains
       name = "unnamed optimizer"
    end function optimizer_name
 
-   recursive subroutine optimizer_minimize(self, prob, x, res)
+   recursive subroutine optimizer_minimize(self, prob, x, res, monitor)
       !! Minimize `prob` starting from `x`. On exit `x` is the best point.
       class(Optimizer), intent(in out) :: self
       class(Problem), target, intent(in out) :: prob
       real(pr), intent(in out) :: x(:) !! Initial guess and final point
       type(OptimizeResult), intent(out) :: res
+      logical, optional, intent(in) :: monitor
+         !! Call `prob%monitor` at each iteration (default `.true.`)
 
       type(Evaluator) :: ev
       character(len=:), allocatable :: err
@@ -97,7 +99,7 @@ contains
 
       if (prob%has_bounds()) x = min(max(x, prob%lb), prob%ub)
 
-      call ev%init(prob, self%max_fevals)
+      call ev%init(prob, self%max_fevals, monitor)
       res%status = STATUS_NOT_RUN
       call self%solve(ev, x, res)
 

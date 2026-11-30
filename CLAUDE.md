@@ -39,7 +39,7 @@ External solvers are added as **pinned** fpm git dependencies (`tag`/`rev`) in p
 
 ## Status
 
-Phases 0–3 of the roadmap are done:
+Phases 0–5 of the roadmap are done:
 - the core API;
 - the unconstrained solvers `NelderMead`, `GradientDescent`, `BFGS` and `LBFGS`, with a shared strong-Wolfe line search in `src/unconstrained/line_search.f90`;
 - the 1-D solvers `Brent` and `GoldenSection` in `src/scalar/`;
@@ -49,4 +49,6 @@ Some upstream behaviour matters when wrapping: slsqp's `initialize` resets the w
 
 Phase 4 added PRIMA's `BOBYQA`, `NEWUOA`, `UOBYQA` and `COBYLA` (`src/derivative_free/prima.f90`), using the same saved-and-restored context pointer as `lmder`. PRIMA has no `fpm.toml` of its own, so it comes from a fork that adds one; the fork exposes `fortran/{common,bobyqa,...}` through directory symlinks in `fpm/src`, because upstream also contains duplicate modules under `classical/` and `tests/`. PRIMA's callback is called with `tr = 0` before the first iteration. COBYLA only takes `c(x) <= 0`, so each equality is passed as two inequalities. LINCOA is not wrapped, because the API has no linear constraints yet.
 
-Next are the global methods (Phase 5). A scipy-like higher-level convenience layer on top of the OO API is a possible later addition. `wip/pso.f90` is an unfinished PSO written against the old API and is not part of the build.
+Phase 5 added the global methods in `src/global/`, all extending `GlobalOptimizer` (`seed`, `polish`, `local`). `DifferentialEvolution`, `ParticleSwarm` and `MultiStart` are in-house and use the seedable `RandomStream` from `src/core/random.f90` (MRG32k3a), not the intrinsic RNG. `GeneticAlgorithm` wraps jacobwilliams/pikaia, and `SimulatedAnnealing` wraps jacobwilliams/simulated-annealing; both use the bridge-type pattern. Neither upstream is reentrant, so each wrapper has a module-level `running` guard that refuses a nested run of itself. Inner local runs (polish, MultiStart) call `Optimizer%minimize(..., monitor=.false.)`, so the user's monitor only sees the global iterations. pikaia's `init` is `intent(out)`, like slsqp's; set bridge components after it. The upstream annealing code prints to `iunit` even with `iprint = 0`, so the wrapper sends that output to a scratch unit.
+
+Next: a scipy-like higher-level convenience layer on top of the OO API is a possible later addition. `wip/pso.f90` is the old PSO draft, superseded by `ParticleSwarm`, and is not part of the build.

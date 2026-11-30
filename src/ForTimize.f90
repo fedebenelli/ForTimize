@@ -45,6 +45,7 @@ module ForTimize
    use ForTimize__problem, only: Problem, ConstrainedProblem, LeastSquaresProblem, &
       fd_gradient, fd_eq_jacobian, fd_ineq_jacobian, fd_residuals_jacobian
    use ForTimize__evaluator, only: Evaluator
+   use ForTimize__random, only: RandomStream
    use ForTimize__result, only: OptimizeResult
    use ForTimize__optimizer, only: Optimizer, Capabilities
    use ForTimize__minimize, only: minimize, default_optimizer
@@ -54,5 +55,6 @@ module ForTimize
    use ForTimize__constrained
    use ForTimize__least_squares
    use ForTimize__derivative_free
+   use ForTimize__global
    implicit none
 end module ForTimize

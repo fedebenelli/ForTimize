@@ -25,6 +25,9 @@ module ForTimize__evaluator
          !! gradients count as one gradient evaluation)
       integer :: max_fevals = huge(1) !! Evaluation budget
       logical :: stop_requested = .false. !! The monitor asked to stop
+      logical :: use_monitor = .true.
+         !! Forward iterations to `Problem%monitor` (disabled for the inner
+         !! runs of a global optimizer)
    contains
       procedure :: init => ev_init
       procedure :: f => ev_f
@@ -40,12 +43,14 @@ module ForTimize__evaluator
 
 contains
 
-   subroutine ev_init(self, prob, max_fevals)
+   subroutine ev_init(self, prob, max_fevals, use_monitor)
       class(Evaluator), intent(out) :: self
       class(Problem), target, intent(in out) :: prob
       integer, intent(in) :: max_fevals
+      logical, optional, intent(in) :: use_monitor
       self%prob => prob
       self%max_fevals = max_fevals
+      if (present(use_monitor)) self%use_monitor = use_monitor
       select type (prob)
        class is (LeastSquaresProblem)
          self%ls => prob
@@ -127,7 +132,9 @@ contains
       integer, intent(in) :: iter
       real(pr), intent(in) :: x(:)
       real(pr), intent(in) :: fx
-      if (self%prob%monitor(iter, x, fx)) self%stop_requested = .true.
+      if (self%use_monitor) then
+         if (self%prob%monitor(iter, x, fx)) self%stop_requested = .true.
+      end if
       stop = self%stop_requested
    end function ev_report
 

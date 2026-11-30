@@ -50,11 +50,38 @@ derivatives are analytic. The default optimizer selection uses it.
 A finite-difference gradient counts as one gradient evaluation. The objective
 calls it makes internally are not counted in `n_fevals`.
 
+## Global optimization
+
+`DifferentialEvolution`, `ParticleSwarm`, `GeneticAlgorithm`,
+`SimulatedAnnealing` and `MultiStart` extend `GlobalOptimizer`:
+
+- They need finite bounds `lb`/`ub`, which define the search region. The
+  initial `x` is used as one of the starting points.
+- `seed` sets the random stream. The default seed is fixed, so a run is
+  reproducible; change it for a different run. The in-house methods use
+  their own generator and do not touch the intrinsic `random_number`.
+- With `polish = .true.` (the default) the best point is refined at the end
+  by `local`, or by the optimizer `default_optimizer` chooses for the
+  problem if `local` is not allocated. The local run shares the evaluation
+  budget.
+- `MultiStart` runs `local` from `n_starts` points (the initial `x` and a
+  Latin hypercube sample) and returns the best converged result. With the
+  default local optimizer it also solves constrained problems (with
+  `SLSQP`).
+- `monitor` is called once per iteration of the global method (a
+  generation, a temperature level, or a local run for `MultiStart`), not
+  during the local runs.
+
 ## Reentrancy
 
 Optimizers keep no global state, so an objective may itself call `minimize`
-(nested optimization). The exceptions are `LevenbergMarquardt` and the PRIMA
-methods (`BOBYQA`, `NEWUOA`, `UOBYQA`, `COBYLA`): their upstream callbacks
-have no user argument, so the wrappers keep a module-level pointer that is
-saved and restored around each call. Nesting works, but they are not thread
-safe.
+(nested optimization). The exceptions are:
+
+- `LevenbergMarquardt` and the PRIMA methods (`BOBYQA`, `NEWUOA`, `UOBYQA`,
+  `COBYLA`): their upstream callbacks have no user argument, so the
+  wrappers keep a module-level pointer that is saved and restored around
+  each call. Nesting works, but they are not thread safe.
+- `GeneticAlgorithm` and `SimulatedAnnealing`: the upstream codes are not
+  reentrant. They can be nested inside other optimizers, or contain them,
+  but a nested run of the same one is refused with
+  `STATUS_INVALID_INPUT`. They are not thread safe.
