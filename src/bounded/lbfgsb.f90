@@ -23,7 +23,7 @@ module ForTimize__bounded_lbfgsb
    public :: LBFGSB
 
    type, extends(Optimizer) :: LBFGSB
-      !! L-BFGS-B: limited-memory quasi-Newton method with bounds
+      !! Limited-memory quasi-Newton method with bounds (L-BFGS-B)
       !! `lb <= x <= ub`. Bounds are optional, and a bound of `-huge`/`huge`
       !! (or infinity) is ignored.
       !!
