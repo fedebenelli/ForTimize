@@ -50,6 +50,19 @@ derivatives are analytic. The default optimizer selection uses it.
 A finite-difference gradient counts as one gradient evaluation. The objective
 calls it makes internally are not counted in `n_fevals`.
 
+## Choosing an optimizer
+
+- Smooth, unconstrained: `LBFGS` (or `BFGS` when small, `ConjugateGradient`
+  when very large); without derivatives `BOBYQA`, `NEWUOA` or `Praxis`.
+- Bounds: `LBFGSB`; without derivatives `BOBYQA`.
+- Nonlinear constraints: `SLSQP` for small and medium problems,
+  `AugmentedLagrangian` for large ones, `COBYLA` without derivatives.
+- Least squares: `LevenbergMarquardt`, or `BoundedLevenbergMarquardt` with
+  bounds.
+- Many local minima: `CMAES`, `LSHADE` or `DifferentialEvolution`; `DIRECT`
+  for cheap deterministic searches in low dimension; `MultiStart` around
+  any local optimizer.
+
 ## Global optimization
 
 `CMAES`, `LSHADE`, `DIRECT`, `DifferentialEvolution`, `ParticleSwarm`, `GeneticAlgorithm`,

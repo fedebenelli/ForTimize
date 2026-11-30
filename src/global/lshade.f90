@@ -1,5 +1,5 @@
 module ForTimize__global_lshade
-   !! L-SHADE: success-history adaptive differential evolution with linear
+   !! The L-SHADE algorithm, success-history adaptive differential evolution with linear
    !! population size reduction.
    !!
    !! References:
