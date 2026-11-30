@@ -26,6 +26,8 @@ md_extensions: markdown.extensions.toc
 graph: false
 license: MPL
 page_dir: doc/page
+media_dir: doc/media
+favicon: doc/media/logo.svg
 ---
 
 [TOC]

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="256" viewBox="0 0 800 256">
+  <title>ForTimize</title>
+  <!-- Rounded square in Fortran purple -->
+  <defs><clipPath id="tile"><rect width="256" height="256" rx="48"/></clipPath></defs>
+  <rect width="256" height="256" rx="48" fill="#734f96"/>
+  <!-- Level sets of the objective -->
+  <g clip-path="url(#tile)"><g fill="none" stroke="#a88cc8" stroke-width="7" transform="rotate(-25 160 160)">
+    <ellipse cx="160" cy="160" rx="96" ry="58"/>
+    <ellipse cx="160" cy="160" rx="62" ry="36"/>
+    <ellipse cx="160" cy="160" rx="28" ry="15"/>
+  </g></g>
+  <!-- The letter F, whose arms are the first steps of a descent path -->
+  <path d="M60 212 V52 H140 M60 116 H112" fill="none" stroke="#ffffff"
+        stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Iterates converging to the minimum -->
+  <path d="M112 116 L150 132 L160 160" fill="none" stroke="#ffffff"
+        stroke-width="8" stroke-linecap="round" stroke-linejoin="round"
+        stroke-dasharray="1 16"/>
+  <circle cx="160" cy="160" r="15" fill="#ffffff"/>
+  <circle cx="160" cy="160" r="6" fill="#4b2e6b"/>
+  <text x="288" y="160" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"
+        font-size="96" font-weight="700" fill="#734f96">For<tspan fill="#4b2e6b">Timize</tspan></text>
+</svg>

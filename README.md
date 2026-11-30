@@ -1,3 +1,5 @@
+<p align="center"><img src="doc/media/logo-wordmark.svg" alt="ForTimize" width="480"></p>
+
 # ForTimize
 
 [![Fortran](https://img.shields.io/badge/Fortran-734f96?logo=fortran&style=flat)](https://fortran-lang.org)

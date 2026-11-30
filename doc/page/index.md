@@ -2,6 +2,8 @@
 title: User guide
 ---
 
+<p align="center"><img src="../media/logo-wordmark.svg" alt="ForTimize" width="420"></p>
+
 # User guide
 
 ## Problem types
