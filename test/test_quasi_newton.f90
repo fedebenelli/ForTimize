@@ -1,6 +1,7 @@
 program test_quasi_newton
-   !! BFGS and LBFGS on the standard problems.
-   use ForTimize, only: pr, Optimizer, OptimizeResult, BFGS, LBFGS, minimize, &
+   !! BFGS, LBFGS and ConjugateGradient on the standard problems.
+   use ForTimize, only: pr, Optimizer, OptimizeResult, BFGS, LBFGS, &
+      ConjugateGradient, minimize, &
       STATUS_STOPPED_BY_USER, STATUS_INVALID_INPUT
    use test_problems, only: Sphere, Rosenbrock, Beale, ExpFit, expfit_problem, &
       expfit_xopt
@@ -9,9 +10,16 @@ program test_quasi_newton
 
    type(BFGS) :: bfgs_opt
    type(LBFGS) :: lbfgs_opt
+   type(ConjugateGradient) :: cg_hz, cg_pr, cg_fr
 
    call suite(bfgs_opt, "BFGS")
    call suite(lbfgs_opt, "LBFGS")
+   cg_pr%variant = "PR+"
+   cg_fr%variant = "FR"
+   call suite(cg_hz, "CG-HZ")
+   call suite(cg_pr, "CG-PR+")
+   call suite(cg_fr, "CG-FR")
+   call cg_checks()
    call large_rosenbrock()
    call lbfgs_settings()
    call finish()
@@ -75,6 +83,32 @@ contains
       call minimize(rosen, x, res)
       call check(res%solver == "LBFGS", "default optimizer with gradient is LBFGS")
    end subroutine large_rosenbrock
+
+   subroutine cg_checks()
+      type(Rosenbrock) :: rosen
+      type(OptimizeResult) :: res
+      type(ConjugateGradient) :: opt
+      real(pr) :: x(100)
+      character(len=8) :: variants(3) = [character(len=8) :: "HZ", "PR+", "FR"]
+      integer :: i
+
+      opt%max_iter = 100000
+      do i = 1, 3
+         opt%variant = variants(i)
+         x = -1
+         x(::2) = -1.2_pr
+         call minimize(rosen, x, res, opt)
+         call check(res%success, "CG-" // trim(variants(i)) // " 100-D Rosenbrock converged")
+         call check_close(x, spread(1._pr, 1, 100), 1e-4_pr, &
+            "CG-" // trim(variants(i)) // " 100-D Rosenbrock")
+         call check(res%solver == "ConjugateGradient(" // trim(variants(i)) // ")", &
+            "CG-" // trim(variants(i)) // " name")
+      end do
+
+      opt%variant = "XY"
+      call minimize(rosen, x, res, opt)
+      call check(res%status == STATUS_INVALID_INPUT, "CG unknown variant")
+   end subroutine cg_checks
 
    subroutine lbfgs_settings()
       type(Rosenbrock) :: rosen

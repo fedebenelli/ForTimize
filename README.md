@@ -113,6 +113,7 @@ More examples are in the `example` directory (`fpm run --example <name>`).
 | `GradientDescent` | unconstrained | gradient |
 | `BFGS` | unconstrained, small/medium size | gradient |
 | `LBFGS` | unconstrained, any size | gradient |
+| `ConjugateGradient` | unconstrained, very large size (Hager-Zhang, PR+ or FR) | gradient |
 | `Brent` | 1-D, bounded | none |
 | `GoldenSection` | 1-D, bounded, also non-smooth | none |
 | `LBFGSB` | bounds | gradient |
