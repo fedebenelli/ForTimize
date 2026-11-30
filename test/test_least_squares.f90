@@ -57,8 +57,10 @@ contains
 end module least_squares_fixtures
 
 program test_least_squares
-   !! LevenbergMarquardt on nonlinear least squares.
+   !! LevenbergMarquardt and BoundedLevenbergMarquardt on nonlinear least
+   !! squares.
    use ForTimize, only: pr, OptimizeResult, LevenbergMarquardt, BFGS, &
+      BoundedLevenbergMarquardt, &
       NelderMead, minimize, STATUS_INVALID_INPUT, STATUS_STOPPED_BY_USER, &
       STATUS_MAX_ITER
    use test_problems, only: ExpFit, expfit_problem, expfit_xopt, Sphere
@@ -70,6 +72,7 @@ program test_least_squares
    call noisy_fit()
    call validation()
    call nested()
+   call bounded()
    call finish()
 
 contains
@@ -153,4 +156,62 @@ contains
       call check(res%success, "nested LM inside NelderMead converges")
       call check_close(a(1), 7._pr / 3._pr, 1e-4_pr, "nested LM solution")
    end subroutine nested
+
+   subroutine bounded()
+      type(ExpFit) :: fit
+      type(NoisyLine) :: line
+      type(BoundedLevenbergMarquardt) :: blm
+      type(OptimizeResult) :: res
+      real(pr) :: x(2), a, b, e(10)
+
+      ! Without bounds it is a plain Levenberg-Marquardt method
+      fit = expfit_problem()
+      x = [1._pr, 0._pr]
+      call minimize(fit, x, res, blm)
+      call check(res%success, "BoundedLM exponential fit converged")
+      call check_close(x, expfit_xopt, 1e-8_pr, "BoundedLM exponential fit")
+      call check(res%n_iter < 30, "BoundedLM needs few iterations")
+
+      fit%analytic = .false.
+      x = [1._pr, 0._pr]
+      call minimize(fit, x, res, blm)
+      call check_close(x, expfit_xopt, 1e-6_pr, "BoundedLM exponential fit (FD Jacobian)")
+
+      line%m = 6
+      x = 0
+      call minimize(line, x, res, blm)
+      b = sum((line%t - 2.5_pr) * (line%y - sum(line%y) / 6)) / sum((line%t - 2.5_pr)**2)
+      a = sum(line%y) / 6 - b * 2.5_pr
+      call check_close(x, [a, b], 1e-7_pr, "BoundedLM noisy line matches linear regression")
+
+      ! Active bound on the rate: b = -0.4, and a is the linear least
+      ! squares amplitude for that rate
+      fit%analytic = .true.
+      fit%lb = [0._pr, -0.4_pr]
+      fit%ub = [10._pr, 0._pr]
+      x = [1._pr, -0.1_pr]
+      call minimize(fit, x, res, blm)
+      e = exp(-0.4_pr * fit%t)
+      call check(res%success, "BoundedLM active bound converged")
+      call check_close(x(2), -0.4_pr, 0._pr, "BoundedLM stays on the bound")
+      call check_close(x(1), sum(fit%y * e) / sum(e**2), 1e-8_pr, "BoundedLM amplitude on the bound")
+
+      x = [1._pr, -0.1_pr]
+      call minimize(fit, x, res)
+      call check(res%solver == "BoundedLevenbergMarquardt", &
+         "default for bounded least squares is BoundedLevenbergMarquardt")
+
+      ! Active bound on the intercept of the line: a = 2
+      line%lb = [2._pr, -10._pr]
+      line%ub = [5._pr, 10._pr]
+      x = [3._pr, 0._pr]
+      call minimize(line, x, res, blm)
+      call check_close(x, [2._pr, sum(line%t * (line%y - 2)) / sum(line%t**2)], 1e-8_pr, &
+         "BoundedLM line with active bound")
+
+      blm%max_iter = 2
+      x = [3._pr, 0._pr]
+      call minimize(line, x, res, blm)
+      call check(res%status == STATUS_MAX_ITER, "BoundedLM honours max_iter")
+   end subroutine bounded
 end program test_least_squares

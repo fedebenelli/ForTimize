@@ -11,6 +11,8 @@ module ForTimize__minimize
    use ForTimize__bounded_lbfgsb, only: LBFGSB
    use ForTimize__constrained_slsqp, only: SLSQP
    use ForTimize__least_squares_levenberg_marquardt, only: LevenbergMarquardt
+   use ForTimize__least_squares_bounded_levenberg_marquardt, only: &
+      BoundedLevenbergMarquardt
    use ForTimize__derivative_free_prima, only: BOBYQA
    implicit none
    private
@@ -52,6 +54,7 @@ contains
       !! left unallocated if there is none.
       !!
       !! - nonlinear constraints: `SLSQP`
+      !! - least squares with bounds: `BoundedLevenbergMarquardt`
       !! - 1-D with bounds: `Brent`
       !! - bounds and an analytic gradient: `LBFGSB`
       !! - bounds, no analytic gradient: `BOBYQA`
@@ -72,6 +75,11 @@ contains
       end select
 
       if (prob%has_bounds()) then
+         select type (prob)
+          class is (LeastSquaresProblem)
+            allocate (BoundedLevenbergMarquardt :: opt)
+            return
+         end select
          if (n == 1) then
             allocate (Brent :: opt)
          else if (prob%has_gradient()) then

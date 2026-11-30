@@ -119,6 +119,7 @@ More examples are in the `example` directory (`fpm run --example <name>`).
 | `SLSQP` | bounds, equality and inequality constraints | gradient, constraint Jacobians |
 | `AugmentedLagrangian` | bounds, equality and inequality constraints; large problems (inner `LBFGSB` by default, any bounded optimizer) | those of the inner optimizer |
 | `LevenbergMarquardt` | least squares (`m >= n`) | Jacobian of the residuals |
+| `BoundedLevenbergMarquardt` | least squares, bounds | Jacobian of the residuals |
 | `BOBYQA` | unconstrained or bounds | none |
 | `NEWUOA` | unconstrained | none |
 | `UOBYQA` | unconstrained, small size | none |
@@ -140,6 +141,7 @@ When no optimizer is given, `minimize` chooses one:
 | Problem | Optimizer |
 |---|---|
 | nonlinear constraints | `SLSQP` |
+| least squares with bounds | `BoundedLevenbergMarquardt` |
 | 1-D with bounds | `Brent` |
 | bounds, analytic gradient | `LBFGSB` |
 | bounds, no analytic gradient | `BOBYQA` |
