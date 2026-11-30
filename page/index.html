@@ -1,0 +1,270 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Optimization Algorithms">
+    <meta name="author" content="Federico Benelli" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>User guide &ndash; ForTimize</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">ForTimize </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="index.html">User guide</a></li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>User guide</h1>
+    <div class="container p-2 mb-4 bg-light border rounded-3">
+      <div class="row align-items-center justify-content-between">
+        <div class="col">
+          <ul class="list-inline" style="margin-bottom:0px; display:inline">
+          </ul>
+        </div>
+        <div class="col">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-end mb-0">
+              <li class="breadcrumb-item active" aria-current="page">User guide</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+
+    <div class="col-9" id='text'>
+      <p align="center"><img src="../media/logo-wordmark.svg" alt="ForTimize" width="420"></p>
+
+<h1 id="user-guide">User guide</h1>
+<h2 id="problem-types">Problem types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Implement</th>
+<th>Solved by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Problem</code></td>
+<td><code>f(self, x)</code></td>
+<td>every optimizer</td>
+</tr>
+<tr>
+<td><code>Problem</code> with <code>lb</code>/<code>ub</code> set</td>
+<td><code>f</code>, bounds</td>
+<td>optimizers with <code>Capabilities%bounds</code></td>
+</tr>
+<tr>
+<td><code>ConstrainedProblem</code></td>
+<td><code>f</code>, <code>eq</code>, <code>ineq</code>, <code>n_eq</code>, <code>n_ineq</code></td>
+<td>optimizers with <code>Capabilities%constraints</code></td>
+</tr>
+<tr>
+<td><code>LeastSquaresProblem</code></td>
+<td><code>residuals(self, x, r)</code>, <code>m</code></td>
+<td>every optimizer; least-squares methods use the residuals directly</td>
+</tr>
+</tbody>
+</table>
+<p>The data of the problem are components of the user&rsquo;s type. All procedures
+receive <code>self</code> with <code>intent(in out)</code>, so a problem may also keep caches or
+counters.</p>
+<h2 id="derivatives">Derivatives</h2>
+<p>Derivatives that are not overridden are computed by finite differences:</p>
+<ul>
+<li>central differences with relative step <script type="math/tex">\epsilon^{1/3}</script>,</li>
+<li>one-sided differences with relative step <script type="math/tex">\epsilon^{1/2}</script> next to a bound,
+  so the objective is never evaluated outside <code>[lb, ub]</code>.</li>
+</ul>
+<p>The routines are public (<code>fd_gradient</code>, <code>fd_residuals_jacobian</code>,
+<code>fd_eq_jacobian</code>, <code>fd_ineq_jacobian</code>). They can be called to check an
+analytic derivative, or from an override that is analytic only in some cases.</p>
+<p>Override <code>has_gradient</code> (or <code>has_jacobian</code>) to return <code>.true.</code> when the
+derivatives are analytic. The default optimizer selection uses it.</p>
+<h2 id="results-and-status-codes">Results and status codes</h2>
+<p><code>minimize</code> returns an <code>OptimizeResult</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STATUS_CONVERGED</code></td>
+<td>a convergence criterion was met (<code>success = .true.</code>)</td>
+</tr>
+<tr>
+<td><code>STATUS_MAX_ITER</code></td>
+<td><code>max_iter</code> reached</td>
+</tr>
+<tr>
+<td><code>STATUS_MAX_FEVALS</code></td>
+<td><code>max_fevals</code> reached</td>
+</tr>
+<tr>
+<td><code>STATUS_STOPPED_BY_USER</code></td>
+<td><code>monitor</code> returned <code>.true.</code></td>
+</tr>
+<tr>
+<td><code>STATUS_LINE_SEARCH_FAILED</code></td>
+<td>no acceptable step along the search direction</td>
+</tr>
+<tr>
+<td><code>STATUS_INVALID_INPUT</code></td>
+<td>invalid problem or settings, or unsupported problem kind; see <code>message</code></td>
+</tr>
+<tr>
+<td><code>STATUS_SOLVER_FAILED</code></td>
+<td>algorithm-specific failure (e.g. incompatible constraints); see <code>message</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>n_fevals</code> and <code>n_gevals</code> count the evaluations requested by the optimizer.
+A finite-difference gradient counts as one gradient evaluation. The objective
+calls it makes internally are not counted in <code>n_fevals</code>.</p>
+<h2 id="choosing-an-optimizer">Choosing an optimizer</h2>
+<ul>
+<li>Smooth, unconstrained: <code>LBFGS</code> (or <code>BFGS</code> when small, <code>ConjugateGradient</code>
+  when very large); without derivatives <code>BOBYQA</code>, <code>NEWUOA</code> or <code>Praxis</code>.</li>
+<li>Bounds: <code>LBFGSB</code>; without derivatives <code>BOBYQA</code>.</li>
+<li>Nonlinear constraints: <code>SLSQP</code> for small and medium problems,
+  <code>AugmentedLagrangian</code> for large ones, <code>COBYLA</code> without derivatives.</li>
+<li>Least squares: <code>LevenbergMarquardt</code>, or <code>BoundedLevenbergMarquardt</code> with
+  bounds.</li>
+<li>Many local minima: <code>CMAES</code>, <code>LSHADE</code> or <code>DifferentialEvolution</code>; <code>DIRECT</code>
+  for cheap deterministic searches in low dimension; <code>MultiStart</code> around
+  any local optimizer.</li>
+</ul>
+<h2 id="global-optimization">Global optimization</h2>
+<p><code>CMAES</code>, <code>LSHADE</code>, <code>DIRECT</code>, <code>DifferentialEvolution</code>, <code>ParticleSwarm</code>, <code>GeneticAlgorithm</code>,
+<code>SimulatedAnnealing</code> and <code>MultiStart</code> extend <code>GlobalOptimizer</code>:</p>
+<ul>
+<li>They need finite bounds <code>lb</code>/<code>ub</code>, which define the search region, except
+  <code>CMAES</code>, for which bounds are optional. The initial <code>x</code> is used as one of
+  the starting points.</li>
+<li><code>seed</code> sets the random stream (<code>DIRECT</code> is deterministic and ignores it). The default seed is fixed, so a run is
+  reproducible; change it for a different run. The in-house methods use
+  their own generator and do not touch the intrinsic <code>random_number</code>.</li>
+<li>With <code>polish = .true.</code> (the default) the best point is refined at the end
+  by <code>local</code>, or by the optimizer <code>default_optimizer</code> chooses for the
+  problem if <code>local</code> is not allocated. The local run shares the evaluation
+  budget.</li>
+<li><code>MultiStart</code> runs <code>local</code> from <code>n_starts</code> points (the initial <code>x</code> and a
+  Latin hypercube sample) and returns the best converged result. With the
+  default local optimizer it also solves constrained problems (with
+  <code>SLSQP</code>).</li>
+<li><code>monitor</code> is called once per iteration of the global method (a
+  generation, a temperature level, or a local run for <code>MultiStart</code>), not
+  during the local runs.</li>
+</ul>
+<h2 id="reentrancy">Reentrancy</h2>
+<p>Optimizers keep no global state, so an objective may itself call <code>minimize</code>
+(nested optimization). The exceptions are:</p>
+<ul>
+<li><code>LevenbergMarquardt</code> and the PRIMA methods (<code>BOBYQA</code>, <code>NEWUOA</code>, <code>UOBYQA</code>,
+  <code>COBYLA</code>): their upstream callbacks have no user argument, so the
+  wrappers keep a module-level pointer that is saved and restored around
+  each call. Nesting works, but they are not thread safe.</li>
+<li><code>GeneticAlgorithm</code> and <code>SimulatedAnnealing</code>: the upstream codes are not
+  reentrant. They can be nested inside other optimizers, or contain them,
+  but a nested run of the same one is refused with
+  <code>STATUS_INVALID_INPUT</code>. They are not thread safe.</li>
+</ul>
+    </div>
+  </div>
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              ForTimize
+ was developed by Federico Benelli<br>              &copy; 2026 MPL
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-11-30 15:05 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

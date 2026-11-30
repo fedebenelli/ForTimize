@@ -1,0 +1,1057 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Optimization Algorithms">
+    <meta name="author" content="Federico Benelli" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>All Procedures &ndash; ForTimize
+</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">ForTimize </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="../page/index.html">User guide</a></li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12" id='text'>
+			 <h1>Procedures</h1>
+			 <table class="table table-striped">
+			 <thead><tr><th>Procedure</th><th>Location</th><th>Procedure Type</th><th>Description</th></tr></thead>
+			 <tbody>
+			   <tr>
+                 <td><a href='../proc/al_capabilities.html'>al_capabilities</a></td>
+                 <td><a href='../module/fortimize__constrained_augmented_lagrangian.html'>ForTimize__constrained_augmented_lagrangian</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/al_name.html'>al_name</a></td>
+                 <td><a href='../module/fortimize__constrained_augmented_lagrangian.html'>ForTimize__constrained_augmented_lagrangian</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/al_solve.html'>al_solve</a></td>
+                 <td><a href='../module/fortimize__constrained_augmented_lagrangian.html'>ForTimize__constrained_augmented_lagrangian</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/backtracking.html'>backtracking</a></td>
+                 <td><a href='../module/fortimize__unconstrained_line_search.html'>ForTimize__unconstrained_line_search</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Backtracking line search with the Armijo (sufficient decrease)
+condition <script type="math/tex"> f(x + \alpha d) \le f(x) + c_1 \alpha \nabla f^T d </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/begin.html'>begin</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bfgs_capabilities.html'>bfgs_capabilities</a></td>
+                 <td><a href='../module/fortimize__unconstrained_bfgs.html'>ForTimize__unconstrained_bfgs</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bfgs_name.html'>bfgs_name</a></td>
+                 <td><a href='../module/fortimize__unconstrained_bfgs.html'>ForTimize__unconstrained_bfgs</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bfgs_solve.html'>bfgs_solve</a></td>
+                 <td><a href='../module/fortimize__unconstrained_bfgs.html'>ForTimize__unconstrained_bfgs</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/blm_capabilities.html'>blm_capabilities</a></td>
+                 <td><a href='../module/fortimize__least_squares_bounded_levenberg_marquardt.html'>ForTimize__least_squares_bounded_levenberg_marquardt</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/blm_name.html'>blm_name</a></td>
+                 <td><a href='../module/fortimize__least_squares_bounded_levenberg_marquardt.html'>ForTimize__least_squares_bounded_levenberg_marquardt</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/blm_solve.html'>blm_solve</a></td>
+                 <td><a href='../module/fortimize__least_squares_bounded_levenberg_marquardt.html'>ForTimize__least_squares_bounded_levenberg_marquardt</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bobyqa_capabilities.html'>bobyqa_capabilities</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bobyqa_name.html'>bobyqa_name</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bobyqa_solve.html'>bobyqa_solve</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/brent_capabilities.html'>brent_capabilities</a></td>
+                 <td><a href='../module/fortimize__scalar_brent.html'>ForTimize__scalar_brent</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/brent_name.html'>brent_name</a></td>
+                 <td><a href='../module/fortimize__scalar_brent.html'>ForTimize__scalar_brent</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/brent_solve.html'>brent_solve</a></td>
+                 <td><a href='../module/fortimize__scalar_brent.html'>ForTimize__scalar_brent</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bridge_f.html'>bridge_f</a></td>
+                 <td><a href='../module/fortimize__global_genetic_algorithm.html'>ForTimize__global_genetic_algorithm</a></td>
+                 <td>Subroutine</td>
+                 <td><p>PIKAIA maximizes the fitness, so it is minus the objective. After a
+stop the objective is no longer evaluated (PIKAIA itself cannot be
+interrupted, it only finishes its remaining generations).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bridge_f~2.html'>bridge_f</a></td>
+                 <td><a href='../module/fortimize__constrained_slsqp.html'>ForTimize__constrained_slsqp</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Objective and constraints, <code>c = [h, -g]</code> (SLSQP uses c &gt;= 0).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bridge_f~3.html'>bridge_f</a></td>
+                 <td><a href='../module/fortimize__global_simulated_annealing.html'>ForTimize__global_simulated_annealing</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bridge_g.html'>bridge_g</a></td>
+                 <td><a href='../module/fortimize__constrained_slsqp.html'>ForTimize__constrained_slsqp</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Gradient of the objective and Jacobian of the constraints.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bridge_report.html'>bridge_report</a></td>
+                 <td><a href='../module/fortimize__global_genetic_algorithm.html'>ForTimize__global_genetic_algorithm</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bridge_report~2.html'>bridge_report</a></td>
+                 <td><a href='../module/fortimize__constrained_slsqp.html'>ForTimize__constrained_slsqp</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/calcfc.html'>calcfc</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Objective and constraints c(x) &lt;= 0: [g; h; -h]</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/calfun.html'>calfun</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/callback.html'>callback</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Called by PRIMA after each trust-region iteration <code>tr</code>
+(and once with <code>tr = 0</code> before the first one).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cg_capabilities.html'>cg_capabilities</a></td>
+                 <td><a href='../module/fortimize__unconstrained_conjugate_gradient.html'>ForTimize__unconstrained_conjugate_gradient</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cg_name.html'>cg_name</a></td>
+                 <td><a href='../module/fortimize__unconstrained_conjugate_gradient.html'>ForTimize__unconstrained_conjugate_gradient</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cg_solve.html'>cg_solve</a></td>
+                 <td><a href='../module/fortimize__unconstrained_conjugate_gradient.html'>ForTimize__unconstrained_conjugate_gradient</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/check_compatibility.html'>check_compatibility</a></td>
+                 <td><a href='../module/fortimize__optimizer.html'>ForTimize__optimizer</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Check that <code>prob</code> is well defined and that an optimizer with
+capabilities <code>caps</code> can solve it. <code>err</code> is allocated with the
+reason when it cannot.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cholesky_solve.html'>cholesky_solve</a></td>
+                 <td><a href='../module/fortimize__linalg.html'>ForTimize__linalg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Solve <code>a x = b</code> for a symmetric positive definite <code>a</code> by Cholesky
+factorization. <code>ok</code> is <code>.false.</code> if <code>a</code> is not positive definite.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cmaes_capabilities.html'>cmaes_capabilities</a></td>
+                 <td><a href='../module/fortimize__global_cmaes.html'>ForTimize__global_cmaes</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cmaes_name.html'>cmaes_name</a></td>
+                 <td><a href='../module/fortimize__global_cmaes.html'>ForTimize__global_cmaes</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cmaes_solve.html'>cmaes_solve</a></td>
+                 <td><a href='../module/fortimize__global_cmaes.html'>ForTimize__global_cmaes</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cobyla_capabilities.html'>cobyla_capabilities</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cobyla_name.html'>cobyla_name</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cobyla_solve.html'>cobyla_solve</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cp_eq.html'>cp_eq</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Equality constraints <script type="math/tex"> h(x) = 0 </script>, size <code>n_eq</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cp_has_constraint_jacobians.html'>cp_has_constraint_jacobians</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Function</td>
+                 <td><p><code>.true.</code> if <code>eq_jac</code> and <code>ineq_jac</code> are analytic.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cp_ineq.html'>cp_ineq</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Inequality constraints <script type="math/tex"> g(x) \le 0 </script>, size <code>n_ineq</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cp_n_constraints.html'>cp_n_constraints</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Function</td>
+                 <td><p>Total number of constraints.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/cubic_min.html'>cubic_min</a></td>
+                 <td><a href='../module/fortimize__unconstrained_line_search.html'>ForTimize__unconstrained_line_search</a></td>
+                 <td>Function</td>
+                 <td><p>Minimizer of the cubic interpolating f and f&rsquo; at <code>a</code> and <code>b</code>.
+Returns a huge value if it does not exist.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/de_name.html'>de_name</a></td>
+                 <td><a href='../module/fortimize__global_differential_evolution.html'>ForTimize__global_differential_evolution</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/de_solve.html'>de_solve</a></td>
+                 <td><a href='../module/fortimize__global_differential_evolution.html'>ForTimize__global_differential_evolution</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/default_optimizer.html'>default_optimizer</a></td>
+                 <td><a href='../module/fortimize__minimize.html'>ForTimize__minimize</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Choose an optimizer suited to <code>prob</code> with <code>n</code> variables. <code>opt</code> is
+left unallocated if there is none.</p><a href="../proc/default_optimizer.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/diag.html'>diag</a></td>
+                 <td><a href='../module/fortimize__global_cmaes.html'>ForTimize__global_cmaes</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/direct_name.html'>direct_name</a></td>
+                 <td><a href='../module/fortimize__global_direct.html'>ForTimize__global_direct</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/direct_solve.html'>direct_solve</a></td>
+                 <td><a href='../module/fortimize__global_direct.html'>ForTimize__global_direct</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ev_constraint_jacobians.html'>ev_constraint_jacobians</a></td>
+                 <td><a href='../module/fortimize__evaluator.html'>ForTimize__evaluator</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Jacobians of the equality (<code>jh</code>) and inequality (<code>jg</code>) constraints.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ev_constraints.html'>ev_constraints</a></td>
+                 <td><a href='../module/fortimize__evaluator.html'>ForTimize__evaluator</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Equality <code>h</code> and inequality <code>g</code> constraints. Problems that are not
+a <code>ConstrainedProblem</code> have none.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ev_exhausted.html'>ev_exhausted</a></td>
+                 <td><a href='../module/fortimize__evaluator.html'>ForTimize__evaluator</a></td>
+                 <td>Function</td>
+                 <td><p><code>.true.</code> once the evaluation budget is used up.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ev_f.html'>ev_f</a></td>
+                 <td><a href='../module/fortimize__evaluator.html'>ForTimize__evaluator</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ev_fg.html'>ev_fg</a></td>
+                 <td><a href='../module/fortimize__evaluator.html'>ForTimize__evaluator</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ev_grad.html'>ev_grad</a></td>
+                 <td><a href='../module/fortimize__evaluator.html'>ForTimize__evaluator</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ev_init.html'>ev_init</a></td>
+                 <td><a href='../module/fortimize__evaluator.html'>ForTimize__evaluator</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ev_jacobian.html'>ev_jacobian</a></td>
+                 <td><a href='../module/fortimize__evaluator.html'>ForTimize__evaluator</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Jacobian of the residuals (counted as a gradient evaluation).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ev_report.html'>ev_report</a></td>
+                 <td><a href='../module/fortimize__evaluator.html'>ForTimize__evaluator</a></td>
+                 <td>Function</td>
+                 <td><p>Forward the iteration to <code>Problem%monitor</code>. Returns <code>.true.</code> if the
+optimizer must stop.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ev_residuals.html'>ev_residuals</a></td>
+                 <td><a href='../module/fortimize__evaluator.html'>ForTimize__evaluator</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Residuals of a <code>LeastSquaresProblem</code> (counted as an objective
+evaluation).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/evaluate.html'>evaluate</a></td>
+                 <td><a href='../module/fortimize__derivative_free_praxis.html'>ForTimize__derivative_free_praxis</a></td>
+                 <td>Function</td>
+                 <td><p>Objective at <code>x</code>, keeping track of the best point. Returns <code>huge</code>
+without evaluating once the budget is used up.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/fd_eq_jacobian.html'>fd_eq_jacobian</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Finite-difference Jacobian of the equality constraints,
+<code>jac(n_eq, n)</code>. Default implementation of <code>eq_jac</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/fd_gradient.html'>fd_gradient</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Finite-difference gradient of <code>f</code> (central, one-sided next to
+bounds). Default implementation of <code>Problem%grad</code>; it can also be
+called directly, e.g. to check an analytic gradient.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/fd_ineq_jacobian.html'>fd_ineq_jacobian</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Finite-difference Jacobian of the inequality constraints,
+<code>jac(n_ineq, n)</code>. Default implementation of <code>ineq_jac</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/fd_residuals_jacobian.html'>fd_residuals_jacobian</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Finite-difference Jacobian of the residuals, <code>jac(m, n)</code>.
+Default implementation of <code>LeastSquaresProblem%jacobian</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/fd_steps.html'>fd_steps</a></td>
+                 <td><a href='../module/fortimize__finite_diff.html'>ForTimize__finite_diff</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Forward (<code>hp</code>) and backward (<code>hm</code>) steps for the variable <code>xi</code>.
+If bounds are given the steps never leave <code>[lb, ub]</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/fd_vector_jacobian.html'>fd_vector_jacobian</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Finite-difference Jacobian <code>jac(m, n)</code> of a vector function of
+the problem (constraints or residuals).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/finish.html'>finish</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/finite_bounds.html'>finite_bounds</a></td>
+                 <td><a href='../module/fortimize__global_base.html'>ForTimize__global_base</a></td>
+                 <td>Function</td>
+                 <td><p>Check that all bounds are finite; set an error in <code>res</code> otherwise.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/flin.html'>flin</a></td>
+                 <td><a href='../module/fortimize__derivative_free_praxis.html'>ForTimize__derivative_free_praxis</a></td>
+                 <td>Function</td>
+                 <td><p>Objective along direction <code>jsearch</code> (a column of <code>v</code>), or along the
+parabolic curve through <code>q0</code>, <code>x</code> and <code>q1</code> if <code>jsearch &lt; 1</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ga_name.html'>ga_name</a></td>
+                 <td><a href='../module/fortimize__global_genetic_algorithm.html'>ForTimize__global_genetic_algorithm</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ga_solve.html'>ga_solve</a></td>
+                 <td><a href='../module/fortimize__global_genetic_algorithm.html'>ForTimize__global_genetic_algorithm</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/gd_capabilities.html'>gd_capabilities</a></td>
+                 <td><a href='../module/fortimize__unconstrained_gradient_descent.html'>ForTimize__unconstrained_gradient_descent</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/gd_name.html'>gd_name</a></td>
+                 <td><a href='../module/fortimize__unconstrained_gradient_descent.html'>ForTimize__unconstrained_gradient_descent</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/gd_solve.html'>gd_solve</a></td>
+                 <td><a href='../module/fortimize__unconstrained_gradient_descent.html'>ForTimize__unconstrained_gradient_descent</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/global_capabilities.html'>global_capabilities</a></td>
+                 <td><a href='../module/fortimize__global_base.html'>ForTimize__global_base</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/gs_capabilities.html'>gs_capabilities</a></td>
+                 <td><a href='../module/fortimize__scalar_golden_section.html'>ForTimize__scalar_golden_section</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/gs_name.html'>gs_name</a></td>
+                 <td><a href='../module/fortimize__scalar_golden_section.html'>ForTimize__scalar_golden_section</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/gs_solve.html'>gs_solve</a></td>
+                 <td><a href='../module/fortimize__scalar_golden_section.html'>ForTimize__scalar_golden_section</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/identity.html'>identity</a></td>
+                 <td><a href='../module/fortimize__unconstrained_bfgs.html'>ForTimize__unconstrained_bfgs</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/info_message.html'>info_message</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/latin_hypercube.html'>latin_hypercube</a></td>
+                 <td><a href='../module/fortimize__global_base.html'>ForTimize__global_base</a></td>
+                 <td>Function</td>
+                 <td><p><code>m</code> points in <code>[lb, ub]</code> (one per column), stratified so that every
+coordinate has exactly one point in each of <code>m</code> equal intervals.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lbfgs_capabilities.html'>lbfgs_capabilities</a></td>
+                 <td><a href='../module/fortimize__unconstrained_lbfgs.html'>ForTimize__unconstrained_lbfgs</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lbfgs_name.html'>lbfgs_name</a></td>
+                 <td><a href='../module/fortimize__unconstrained_lbfgs.html'>ForTimize__unconstrained_lbfgs</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lbfgs_solve.html'>lbfgs_solve</a></td>
+                 <td><a href='../module/fortimize__unconstrained_lbfgs.html'>ForTimize__unconstrained_lbfgs</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lbfgsb_capabilities.html'>lbfgsb_capabilities</a></td>
+                 <td><a href='../module/fortimize__bounded_lbfgsb.html'>ForTimize__bounded_lbfgsb</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lbfgsb_name.html'>lbfgsb_name</a></td>
+                 <td><a href='../module/fortimize__bounded_lbfgsb.html'>ForTimize__bounded_lbfgsb</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lbfgsb_solve.html'>lbfgsb_solve</a></td>
+                 <td><a href='../module/fortimize__bounded_lbfgsb.html'>ForTimize__bounded_lbfgsb</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lm_capabilities.html'>lm_capabilities</a></td>
+                 <td><a href='../module/fortimize__least_squares_levenberg_marquardt.html'>ForTimize__least_squares_levenberg_marquardt</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lm_fcn.html'>lm_fcn</a></td>
+                 <td><a href='../module/fortimize__least_squares_levenberg_marquardt.html'>ForTimize__least_squares_levenberg_marquardt</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lm_name.html'>lm_name</a></td>
+                 <td><a href='../module/fortimize__least_squares_levenberg_marquardt.html'>ForTimize__least_squares_levenberg_marquardt</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lm_solve.html'>lm_solve</a></td>
+                 <td><a href='../module/fortimize__least_squares_levenberg_marquardt.html'>ForTimize__least_squares_levenberg_marquardt</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ls_f.html'>ls_f</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Function</td>
+                 <td><p>
+<script type="math/tex"> f(x) = \frac{1}{2} |r(x)\|^2 </script>
+</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ls_grad.html'>ls_grad</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Subroutine</td>
+                 <td><p>
+<script type="math/tex"> \nabla f = J^T r </script>
+</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ls_has_gradient.html'>ls_has_gradient</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ls_has_jacobian.html'>ls_has_jacobian</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Function</td>
+                 <td><p><code>.true.</code> if <code>jacobian</code> is analytic.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lshade_name.html'>lshade_name</a></td>
+                 <td><a href='../module/fortimize__global_lshade.html'>ForTimize__global_lshade</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lshade_solve.html'>lshade_solve</a></td>
+                 <td><a href='../module/fortimize__global_lshade.html'>ForTimize__global_lshade</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/maxfun.html'>maxfun</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Function</td>
+                 <td><p>Evaluation budget: <code>max_fevals</code> if set, else PRIMA&rsquo;s default.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/minfit.html'>minfit</a></td>
+                 <td><a href='../module/fortimize__derivative_free_praxis.html'>ForTimize__derivative_free_praxis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Singular value decomposition <code>a = U diag(q) V^T</code> by Householder
+bidiagonalization and the QR algorithm (Golub and Reinsch). On exit
+<code>a</code> holds <code>V</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/minimize.html'>minimize</a></td>
+                 <td><a href='../module/fortimize__minimize.html'>ForTimize__minimize</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Minimize <code>prob</code> starting from <code>x</code>. On exit <code>x</code> is the best point.</p><a href="../proc/minimize.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/minny.html'>minny</a></td>
+                 <td><a href='../module/fortimize__derivative_free_praxis.html'>ForTimize__derivative_free_praxis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Safeguarded parabolic line search along <code>jsearch</code> (see <code>flin</code>).</p><a href="../proc/minny.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ms_capabilities.html'>ms_capabilities</a></td>
+                 <td><a href='../module/fortimize__global_multistart.html'>ForTimize__global_multistart</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ms_name.html'>ms_name</a></td>
+                 <td><a href='../module/fortimize__global_multistart.html'>ForTimize__global_multistart</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ms_solve.html'>ms_solve</a></td>
+                 <td><a href='../module/fortimize__global_multistart.html'>ForTimize__global_multistart</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/newuoa_name.html'>newuoa_name</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/newuoa_solve.html'>newuoa_solve</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/nm_capabilities.html'>nm_capabilities</a></td>
+                 <td><a href='../module/fortimize__unconstrained_nelder_mead.html'>ForTimize__unconstrained_nelder_mead</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/nm_name.html'>nm_name</a></td>
+                 <td><a href='../module/fortimize__unconstrained_nelder_mead.html'>ForTimize__unconstrained_nelder_mead</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/nm_solve.html'>nm_solve</a></td>
+                 <td><a href='../module/fortimize__unconstrained_nelder_mead.html'>ForTimize__unconstrained_nelder_mead</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/optimizer_minimize.html'>optimizer_minimize</a></td>
+                 <td><a href='../module/fortimize__optimizer.html'>ForTimize__optimizer</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Minimize <code>prob</code> starting from <code>x</code>. On exit <code>x</code> is the best point.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/optimizer_name.html'>optimizer_name</a></td>
+                 <td><a href='../module/fortimize__optimizer.html'>ForTimize__optimizer</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/penalty_terms.html'>penalty_terms</a></td>
+                 <td><a href='../module/fortimize__constrained_augmented_lagrangian.html'>ForTimize__constrained_augmented_lagrangian</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/pick_distinct.html'>pick_distinct</a></td>
+                 <td><a href='../module/fortimize__global_differential_evolution.html'>ForTimize__global_differential_evolution</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Three distinct indices in <code>1:np</code>, all different from <code>i</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/polish_point.html'>polish_point</a></td>
+                 <td><a href='../module/fortimize__global_base.html'>ForTimize__global_base</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Run the local optimizer from <code>x</code> within the remaining evaluation
+budget, and keep its point if it is better. The local run does not
+call the problem&rsquo;s <code>monitor</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/praxis_capabilities.html'>praxis_capabilities</a></td>
+                 <td><a href='../module/fortimize__derivative_free_praxis.html'>ForTimize__derivative_free_praxis</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/praxis_name.html'>praxis_name</a></td>
+                 <td><a href='../module/fortimize__derivative_free_praxis.html'>ForTimize__derivative_free_praxis</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/praxis_solve.html'>praxis_solve</a></td>
+                 <td><a href='../module/fortimize__derivative_free_praxis.html'>ForTimize__derivative_free_praxis</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/problem_fg.html'>problem_fg</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Objective and gradient together. Override it when both can be
+computed more cheaply at once.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/problem_has_bounds.html'>problem_has_bounds</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Function</td>
+                 <td><p><code>.true.</code> if both <code>lb</code> and <code>ub</code> are set.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/problem_has_gradient.html'>problem_has_gradient</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Function</td>
+                 <td><p><code>.true.</code> if <code>grad</code> is analytic. Override it when you override <code>grad</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/problem_monitor.html'>problem_monitor</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Function</td>
+                 <td><p>Called once per iteration with the current best point.
+Return <code>.true.</code> to stop the optimization. Default: do nothing.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/pso_name.html'>pso_name</a></td>
+                 <td><a href='../module/fortimize__global_particle_swarm.html'>ForTimize__global_particle_swarm</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/pso_solve.html'>pso_solve</a></td>
+                 <td><a href='../module/fortimize__global_particle_swarm.html'>ForTimize__global_particle_swarm</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/qn_converged.html'>qn_converged</a></td>
+                 <td><a href='../module/fortimize__unconstrained_bfgs.html'>ForTimize__unconstrained_bfgs</a></td>
+                 <td>Function</td>
+                 <td><p>Shared convergence test on the change of <code>f</code> and <code>x</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/quad.html'>quad</a></td>
+                 <td><a href='../module/fortimize__derivative_free_praxis.html'>ForTimize__derivative_free_praxis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Search along the parabolic curve through the last three points
+(quadratic extrapolation in curved valleys).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/result_print.html'>result_print</a></td>
+                 <td><a href='../module/fortimize__result.html'>ForTimize__result</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Print a short summary of the result.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/rhoend.html'>rhoend</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/rs_integer.html'>rs_integer</a></td>
+                 <td><a href='../module/fortimize__random.html'>ForTimize__random</a></td>
+                 <td>Function</td>
+                 <td><p>Uniform integer in <code>[lo, hi]</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/rs_normal.html'>rs_normal</a></td>
+                 <td><a href='../module/fortimize__random.html'>ForTimize__random</a></td>
+                 <td>Function</td>
+                 <td><p>Standard normal deviate (Box-Muller).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/rs_permutation.html'>rs_permutation</a></td>
+                 <td><a href='../module/fortimize__random.html'>ForTimize__random</a></td>
+                 <td>Function</td>
+                 <td><p>Random permutation of <code>1, ..., n</code> (Fisher-Yates).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/rs_seed.html'>rs_seed</a></td>
+                 <td><a href='../module/fortimize__random.html'>ForTimize__random</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Initialize the stream from an integer seed.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/rs_uniform.html'>rs_uniform</a></td>
+                 <td><a href='../module/fortimize__random.html'>ForTimize__random</a></td>
+                 <td>Function</td>
+                 <td><p>Uniform deviate in (0, 1).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/rs_uniform_in.html'>rs_uniform_in</a></td>
+                 <td><a href='../module/fortimize__random.html'>ForTimize__random</a></td>
+                 <td>Function</td>
+                 <td><p>Uniform point in the box <code>[lb, ub]</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/sa_name.html'>sa_name</a></td>
+                 <td><a href='../module/fortimize__global_simulated_annealing.html'>ForTimize__global_simulated_annealing</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/sa_solve.html'>sa_solve</a></td>
+                 <td><a href='../module/fortimize__global_simulated_annealing.html'>ForTimize__global_simulated_annealing</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/slsqp_capabilities.html'>slsqp_capabilities</a></td>
+                 <td><a href='../module/fortimize__constrained_slsqp.html'>ForTimize__constrained_slsqp</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/slsqp_name.html'>slsqp_name</a></td>
+                 <td><a href='../module/fortimize__constrained_slsqp.html'>ForTimize__constrained_slsqp</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/slsqp_solve.html'>slsqp_solve</a></td>
+                 <td><a href='../module/fortimize__constrained_slsqp.html'>ForTimize__constrained_slsqp</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/sort_index.html'>sort_index</a></td>
+                 <td><a href='../module/fortimize__global_base.html'>ForTimize__global_base</a></td>
+                 <td>Function</td>
+                 <td><p>Indices that sort <code>f</code> in increasing order (insertion sort)</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/status_message.html'>status_message</a></td>
+                 <td><a href='../module/fortimize__status.html'>ForTimize__status</a></td>
+                 <td>Function</td>
+                 <td><p>Default human readable message for a status code.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/std_dev.html'>std_dev</a></td>
+                 <td><a href='../module/fortimize__global_differential_evolution.html'>ForTimize__global_differential_evolution</a></td>
+                 <td>Function</td>
+                 <td><p>Standard deviation of <code>v</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/steps.html'>steps</a></td>
+                 <td><a href='../module/fortimize__problem.html'>ForTimize__problem</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/strong_wolfe.html'>strong_wolfe</a></td>
+                 <td><a href='../module/fortimize__unconstrained_line_search.html'>ForTimize__unconstrained_line_search</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Line search for the strong Wolfe conditions</p><a href="../proc/strong_wolfe.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/sub_f.html'>sub_f</a></td>
+                 <td><a href='../module/fortimize__constrained_augmented_lagrangian.html'>ForTimize__constrained_augmented_lagrangian</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/sub_fg.html'>sub_fg</a></td>
+                 <td><a href='../module/fortimize__constrained_augmented_lagrangian.html'>ForTimize__constrained_augmented_lagrangian</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/sub_grad.html'>sub_grad</a></td>
+                 <td><a href='../module/fortimize__constrained_augmented_lagrangian.html'>ForTimize__constrained_augmented_lagrangian</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/sub_has_gradient.html'>sub_has_gradient</a></td>
+                 <td><a href='../module/fortimize__constrained_augmented_lagrangian.html'>ForTimize__constrained_augmented_lagrangian</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/svsort.html'>svsort</a></td>
+                 <td><a href='../module/fortimize__derivative_free_praxis.html'>ForTimize__derivative_free_praxis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Sort <code>d</code> in decreasing order, permuting the columns of <code>v</code> alike.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/symmetric_eigen.html'>symmetric_eigen</a></td>
+                 <td><a href='../module/fortimize__linalg.html'>ForTimize__linalg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Eigenvalues <code>w</code> and orthonormal eigenvectors <code>v</code> (columns) of the
+symmetric matrix <code>a</code>, by the cyclic Jacobi method. Accurate also for
+small eigenvalues, which matters for covariance matrices.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/unconstrained_capabilities.html'>unconstrained_capabilities</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/uobyqa_name.html'>uobyqa_name</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/uobyqa_solve.html'>uobyqa_solve</a></td>
+                 <td><a href='../module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			 </tbody></table>
+             
+        </div>
+      </div>
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              ForTimize
+ was developed by Federico Benelli<br>              &copy; 2026 MPL
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-11-30 15:05 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

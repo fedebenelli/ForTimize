@@ -1,0 +1,595 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Optimization Algorithms">
+    <meta name="author" content="Federico Benelli" >
+    <link rel="icon" href="./favicon.png">
+
+    <title> ForTimize </title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="./css/fontawesome.min.css" rel="stylesheet">
+    <link href="./css/brands.min.css" rel="stylesheet">
+    <link href="./css/regular.min.css" rel="stylesheet">
+    <link href="./css/solid.min.css" rel="stylesheet">
+    <link href="./css/v4-font-face.min.css" rel="stylesheet">
+    <link href="./css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="./css/local.css" rel="stylesheet">
+    <link href="./css/pygments.css" rel="stylesheet">
+    <script src="./js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="./index.html">ForTimize </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="page/index.html">User guide</a></li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="./lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="./search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <!-- Main component for a primary marketing message or call to action -->
+    <div class="p-5 mb-4 bg-light border rounded-3" id="jumbotron">
+      <p>Optimization Algorithms</p>
+        <p> Find us on&hellip;</p>
+      <p>
+        <a class="btn btn-lg btn-primary" href="https://github.com/fedebenelli/ForTimize" role="button">GitHub</a>
+        
+        
+        
+        
+      </p>
+    </div>
+
+      <div class="row" id='text'>
+        <div class=col-md-8>
+          <h1>ForTimize</h1>
+          <div class="toc">
+<ul>
+<li><a href="#fortimize">ForTimize</a><ul>
+<li><a href="#motivation">Motivation</a></li>
+<li><a href="#disclaimer">Disclaimer</a></li>
+<li><a href="#usage">Usage</a><ul>
+<li><a href="#define-the-problem">Define the problem</a></li>
+<li><a href="#solve-it">Solve it</a></li>
+</ul>
+</li>
+<li><a href="#optimizers">Optimizers</a><ul>
+<li><a href="#credits">Credits</a></li>
+</ul>
+</li>
+<li><a href="#how-to-add-an-algorithm">How to add an algorithm</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<p align="center"><img src="doc/media/logo-wordmark.svg" alt="ForTimize" width="480"></p>
+
+<h1 id="fortimize">ForTimize</h1>
+<p><a href="https://fortran-lang.org"><img alt="Fortran" src="https://img.shields.io/badge/Fortran-734f96?logo=fortran&amp;style=flat"></a>
+<a href="https://fpm.fortran-lang.org"><img alt="fpm" src="https://img.shields.io/badge/fpm-Fortran_package_manager-734f96"></a>
+<a href="https://fedebenelli.github.io/ForTimize/"><img alt="Documentation" src="https://img.shields.io/badge/ford-Documentation%20-blueviolet.svg"></a>
+<a href="https://github.com/fedebenelli/ForTimize/blob/master/LICENSE"><img alt="License: MPL 2.0" src="https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg"></a>
+<a href="https://github.com/fedebenelli/ForTimize/actions/workflows/CI.yml"><img alt="CI" src="https://github.com/fedebenelli/ForTimize/actions/workflows/CI.yml/badge.svg"></a>
+<a href="https://codecov.io/gh/fedebenelli/ForTimize"><img alt="codecov" src="https://codecov.io/gh/fedebenelli/ForTimize/graph/badge.svg?token=IDJYKV8XK6"></a></p>
+<p>One API for optimization in Fortran.</p>
+<h2 id="motivation">Motivation</h2>
+<p>Fortran has a huge ecosystem of optimization libraries, but they are
+scattered, with different APIs and different ways to define the objective
+function. ForTimize defines a problem once and solves it with any algorithm
+that supports it, so switching algorithms is a one-line change.</p>
+<h2 id="disclaimer">Disclaimer</h2>
+<p>This is still a prototype, so the API can change.</p>
+<h2 id="usage">Usage</h2>
+<p>Add it to your <code>fpm.toml</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[dependencies]</span>
+<span class="n">ForTimize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/fedebenelli/ForTimize"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<h3 id="define-the-problem">Define the problem</h3>
+<p>A problem is a derived type that extends <code>Problem</code> and implements the
+objective <code>f</code>. Any data the objective needs are components of the type.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">module </span><span class="n">my_problem</span>
+<span class="w">   </span><span class="k">use </span><span class="n">ForTimize</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">pr</span><span class="p">,</span><span class="w"> </span><span class="n">Problem</span>
+<span class="w">   </span><span class="k">implicit none</span>
+
+<span class="k">   type</span><span class="p">,</span><span class="w"> </span><span class="k">extends</span><span class="p">(</span><span class="n">Problem</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Rosenbrock</span>
+<span class="w">      </span><span class="kt">real</span><span class="p">(</span><span class="n">pr</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">   </span><span class="k">contains</span>
+<span class="k">      procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+<span class="w">   </span><span class="k">end type</span>
+
+<span class="k">contains</span>
+
+<span class="k">   function </span><span class="n">f</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">fx</span><span class="p">)</span>
+<span class="w">      </span><span class="k">class</span><span class="p">(</span><span class="n">Rosenbrock</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+<span class="w">      </span><span class="kt">real</span><span class="p">(</span><span class="n">pr</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+<span class="w">      </span><span class="kt">real</span><span class="p">(</span><span class="n">pr</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fx</span>
+<span class="w">      </span><span class="n">fx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">self</span><span class="p">%</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">self</span><span class="p">%</span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+<span class="w">   </span><span class="k">end function</span>
+<span class="k">end module</span>
+</code></pre></div>
+
+<p>Optionally the type can override:</p>
+<table>
+<thead>
+<tr>
+<th>Procedure</th>
+<th>Purpose</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grad(self, x, g)</code> + <code>has_gradient(self)</code></td>
+<td>analytic gradient</td>
+<td>finite differences (<code>fd_gradient</code>)</td>
+</tr>
+<tr>
+<td><code>fg(self, x, f, g)</code></td>
+<td>objective and gradient together</td>
+<td>calls <code>f</code> and <code>grad</code></td>
+</tr>
+<tr>
+<td><code>monitor(self, iter, x, fx)</code></td>
+<td>follow the progress, return <code>.true.</code> to stop</td>
+<td>does nothing</td>
+</tr>
+</tbody>
+</table>
+<p>Bounds are set with the <code>lb</code> and <code>ub</code> components.</p>
+<p>Other kinds of problems extend:</p>
+<ul>
+<li><code>ConstrainedProblem</code>: set <code>n_eq</code> and <code>n_ineq</code> and implement <code>eq(self, x, h)</code>
+  (<script type="math/tex">h(x) = 0</script>) and <code>ineq(self, x, g)</code> (<script type="math/tex">g(x) \le 0</script>).</li>
+<li><code>LeastSquaresProblem</code>: set <code>m</code> and implement <code>residuals(self, x, r)</code>.
+  The objective <script type="math/tex">\frac{1}{2}|r\|^2</script> and its gradient come from the
+  residuals.</li>
+</ul>
+<h3 id="solve-it">Solve it</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">program </span><span class="n">main</span>
+<span class="w">   </span><span class="k">use </span><span class="n">ForTimize</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">pr</span><span class="p">,</span><span class="w"> </span><span class="n">minimize</span><span class="p">,</span><span class="w"> </span><span class="n">OptimizeResult</span><span class="p">,</span><span class="w"> </span><span class="n">NelderMead</span>
+<span class="w">   </span><span class="k">use </span><span class="n">my_problem</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">Rosenbrock</span>
+<span class="w">   </span><span class="k">implicit none</span>
+
+<span class="k">   type</span><span class="p">(</span><span class="n">Rosenbrock</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">prob</span>
+<span class="w">   </span><span class="k">type</span><span class="p">(</span><span class="n">NelderMead</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nm</span>
+<span class="w">   </span><span class="k">type</span><span class="p">(</span><span class="n">OptimizeResult</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">res</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">pr</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="w">   </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1.2_pr</span><span class="p">,</span><span class="w"> </span><span class="mf">1._pr</span><span class="p">]</span>
+<span class="w">   </span><span class="k">call </span><span class="n">minimize</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="p">)</span><span class="w">       </span><span class="c">! a suitable optimizer is chosen</span>
+
+<span class="w">   </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1.2_pr</span><span class="p">,</span><span class="w"> </span><span class="mf">1._pr</span><span class="p">]</span>
+<span class="w">   </span><span class="n">nm</span><span class="p">%</span><span class="n">ftol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-10_pr</span>
+<span class="w">   </span><span class="k">call </span><span class="n">minimize</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">nm</span><span class="p">)</span><span class="w">   </span><span class="c">! or give one explicitly</span>
+<span class="w">   </span><span class="k">call </span><span class="n">res</span><span class="p">%</span><span class="k">print</span><span class="p">()</span>
+<span class="k">end program</span>
+</code></pre></div>
+
+<p>On exit <code>x</code> holds the solution. <code>res</code> (<code>OptimizeResult</code>) also has <code>f</code>,
+<code>status</code> (<code>STATUS_*</code> constants), <code>success</code>, <code>message</code>, <code>n_iter</code>, <code>n_fevals</code>
+and <code>n_gevals</code>. All optimizers share the settings <code>max_iter</code>, <code>max_fevals</code>,
+<code>ftol</code>, <code>xtol</code> and <code>gtol</code>.</p>
+<p>If an optimizer cannot solve the problem (for example, the problem has bounds
+and the optimizer does not support them) <code>minimize</code> returns
+<code>STATUS_INVALID_INPUT</code> with an explanation in <code>res%message</code>.</p>
+<p>More examples are in the <code>example</code> directory (<code>fpm run --example &lt;name&gt;</code>).</p>
+<h2 id="optimizers">Optimizers</h2>
+<table>
+<thead>
+<tr>
+<th>Optimizer</th>
+<th>Problems</th>
+<th>Derivatives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NelderMead</code></td>
+<td>unconstrained</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>GradientDescent</code></td>
+<td>unconstrained</td>
+<td>gradient</td>
+</tr>
+<tr>
+<td><code>BFGS</code></td>
+<td>unconstrained, small/medium size</td>
+<td>gradient</td>
+</tr>
+<tr>
+<td><code>LBFGS</code></td>
+<td>unconstrained, any size</td>
+<td>gradient</td>
+</tr>
+<tr>
+<td><code>ConjugateGradient</code></td>
+<td>unconstrained, very large size (Hager-Zhang, PR+ or FR)</td>
+<td>gradient</td>
+</tr>
+<tr>
+<td><code>Brent</code></td>
+<td>1-D, bounded</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>GoldenSection</code></td>
+<td>1-D, bounded, also non-smooth</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>LBFGSB</code></td>
+<td>bounds</td>
+<td>gradient</td>
+</tr>
+<tr>
+<td><code>SLSQP</code></td>
+<td>bounds, equality and inequality constraints</td>
+<td>gradient, constraint Jacobians</td>
+</tr>
+<tr>
+<td><code>AugmentedLagrangian</code></td>
+<td>bounds, equality and inequality constraints; large problems (inner <code>LBFGSB</code> by default, any bounded optimizer)</td>
+<td>those of the inner optimizer</td>
+</tr>
+<tr>
+<td><code>LevenbergMarquardt</code></td>
+<td>least squares (<code>m &gt;= n</code>)</td>
+<td>Jacobian of the residuals</td>
+</tr>
+<tr>
+<td><code>BoundedLevenbergMarquardt</code></td>
+<td>least squares, bounds</td>
+<td>Jacobian of the residuals</td>
+</tr>
+<tr>
+<td><code>BOBYQA</code></td>
+<td>unconstrained or bounds</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>NEWUOA</code></td>
+<td>unconstrained</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>UOBYQA</code></td>
+<td>unconstrained, small size</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>COBYLA</code></td>
+<td>bounds, equality and inequality constraints</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>Praxis</code></td>
+<td>unconstrained</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>DifferentialEvolution</code></td>
+<td>global, finite bounds</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>LSHADE</code></td>
+<td>global, finite bounds (adaptive DE, CEC 2014 winner)</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>ParticleSwarm</code></td>
+<td>global, finite bounds</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>GeneticAlgorithm</code></td>
+<td>global, finite bounds</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>SimulatedAnnealing</code></td>
+<td>global, finite bounds</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>CMAES</code></td>
+<td>global (IPOP-CMA-ES); bounds optional</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>DIRECT</code></td>
+<td>global, finite bounds; deterministic (DIRECT-L by default)</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>MultiStart</code></td>
+<td>global, finite bounds; whatever its local optimizer solves (by default also constraints)</td>
+<td>those of the local optimizer</td>
+</tr>
+</tbody>
+</table>
+<p>&ldquo;Gradient&rdquo; means the optimizer uses it: the gradient is computed by finite
+differences when the problem does not provide an analytic one.</p>
+<p>When no optimizer is given, <code>minimize</code> chooses one:</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Optimizer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nonlinear constraints</td>
+<td><code>SLSQP</code></td>
+</tr>
+<tr>
+<td>least squares with bounds</td>
+<td><code>BoundedLevenbergMarquardt</code></td>
+</tr>
+<tr>
+<td>1-D with bounds</td>
+<td><code>Brent</code></td>
+</tr>
+<tr>
+<td>bounds, analytic gradient</td>
+<td><code>LBFGSB</code></td>
+</tr>
+<tr>
+<td>bounds, no analytic gradient</td>
+<td><code>BOBYQA</code></td>
+</tr>
+<tr>
+<td>least squares</td>
+<td><code>LevenbergMarquardt</code></td>
+</tr>
+<tr>
+<td>unconstrained, analytic gradient</td>
+<td><code>LBFGS</code></td>
+</tr>
+<tr>
+<td>unconstrained, no analytic gradient</td>
+<td><code>BOBYQA</code> (<code>NelderMead</code> if 1-D)</td>
+</tr>
+</tbody>
+</table>
+<p>The global optimizers are never chosen automatically. They search the box
+given by <code>lb</code> and <code>ub</code> (the initial <code>x</code> is one of their starting points), take
+a <code>seed</code> (fixed by default, so runs are reproducible), and by default refine
+their best point with a local optimizer (<code>polish</code>, <code>local</code>):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">DifferentialEvolution</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">de</span>
+<span class="n">prob</span><span class="p">%</span><span class="n">lb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">5</span><span class="p">]</span>
+<span class="n">prob</span><span class="p">%</span><span class="n">ub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">]</span>
+<span class="k">call </span><span class="n">minimize</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">de</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Planned: linear constraints (LINCOA).</p>
+<h3 id="credits">Credits</h3>
+<p>Some optimizers wrap established implementations, fetched by fpm as
+dependencies:</p>
+<table>
+<thead>
+<tr>
+<th>Optimizer</th>
+<th>Upstream</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LBFGSB</code></td>
+<td><a href="https://github.com/jacobwilliams/lbfgsb">jacobwilliams/lbfgsb</a></td>
+<td>BSD-3</td>
+</tr>
+<tr>
+<td><code>SLSQP</code></td>
+<td><a href="https://github.com/jacobwilliams/slsqp">jacobwilliams/slsqp</a></td>
+<td>BSD-3</td>
+</tr>
+<tr>
+<td><code>LevenbergMarquardt</code></td>
+<td><a href="https://github.com/fortran-lang/minpack">fortran-lang/minpack</a></td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><code>BOBYQA</code>, <code>NEWUOA</code>, <code>UOBYQA</code>, <code>COBYLA</code></td>
+<td><a href="https://github.com/libprima/prima">libprima/prima</a> (fpm-packaged fork)</td>
+<td>BSD-3</td>
+</tr>
+<tr>
+<td><code>GeneticAlgorithm</code></td>
+<td><a href="https://github.com/jacobwilliams/pikaia">jacobwilliams/pikaia</a></td>
+<td>BSD-3</td>
+</tr>
+<tr>
+<td><code>SimulatedAnnealing</code></td>
+<td><a href="https://github.com/jacobwilliams/simulated-annealing">jacobwilliams/simulated-annealing</a></td>
+<td>BSD-3</td>
+</tr>
+</tbody>
+</table>
+<p><code>NelderMead</code> is adapted from John Burkardt&rsquo;s
+<a href="https://people.math.sc.edu/Burkardt/f_src/asa047/asa047.html">ASA047</a>
+(GNU LGPL), and <code>Praxis</code> (Brent&rsquo;s principal axis method) from his
+<a href="https://people.sc.fsu.edu/~jburkardt/f_src/praxis/praxis.html">PRAXIS</a>
+translation of Brent&rsquo;s code (MIT).</p>
+<h2 id="how-to-add-an-algorithm">How to add an algorithm</h2>
+<p>Extend <code>Optimizer</code> and implement <code>solve</code> and <code>capabilities</code>. <code>solve</code>
+evaluates the problem only through the <code>Evaluator</code> it receives, which counts
+evaluations and forwards the user monitor. It must leave the best point in
+<code>x</code> and set <code>res%f</code>, <code>res%n_iter</code> and <code>res%status</code>.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">module </span><span class="n">my_new_optimizer</span>
+<span class="w">   </span><span class="k">use </span><span class="n">ForTimize</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">pr</span><span class="p">,</span><span class="w"> </span><span class="n">Optimizer</span><span class="p">,</span><span class="w"> </span><span class="n">Capabilities</span><span class="p">,</span><span class="w"> </span><span class="n">Evaluator</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">OptimizeResult</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS_CONVERGED</span>
+<span class="w">   </span><span class="k">implicit none</span>
+
+<span class="k">   type</span><span class="p">,</span><span class="w"> </span><span class="k">extends</span><span class="p">(</span><span class="n">Optimizer</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">MyAlgorithm</span>
+<span class="w">   </span><span class="k">contains</span>
+<span class="k">      procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">solve</span>
+<span class="w">      </span><span class="k">procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">capabilities</span>
+<span class="w">   </span><span class="k">end type</span>
+
+<span class="k">contains</span>
+
+<span class="k">   function </span><span class="n">capabilities</span><span class="p">(</span><span class="n">self</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">caps</span><span class="p">)</span>
+<span class="w">      </span><span class="k">class</span><span class="p">(</span><span class="n">MyAlgorithm</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">Capabilities</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">caps</span>
+<span class="w">      </span><span class="n">caps</span><span class="p">%</span><span class="n">bounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w">  </span><span class="c">! what the algorithm supports</span>
+<span class="w">   </span><span class="k">end function</span>
+
+<span class="k">   recursive subroutine </span><span class="n">solve</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">ev</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="p">)</span>
+<span class="w">      </span><span class="k">class</span><span class="p">(</span><span class="n">MyAlgorithm</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">self</span>
+<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">Evaluator</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ev</span>
+<span class="w">      </span><span class="kt">real</span><span class="p">(</span><span class="n">pr</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+<span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">OptimizeResult</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">res</span>
+<span class="w">      </span><span class="c">! ... use ev%f(x), ev%grad(x, g), ev%report(iter, x, f), ev%exhausted()</span>
+<span class="w">      </span><span class="n">res</span><span class="p">%</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATUS_CONVERGED</span>
+<span class="w">   </span><span class="k">end subroutine</span>
+<span class="k">end module</span>
+</code></pre></div>
+        </div>
+          <div class="col-md-4">
+            <div class="card card-body bg-light">
+              <h2 class="card-title">Developer Info</h2>
+              <h4 class="card-text">Federico Benelli</h4>
+              <p class="card-text"><p>PhD candidate - Phase Equilibria Modelling</p></p>
+                <div class="text-center"><div class="btn-group" role="group">
+                      <a class="btn btn-lg btn-primary" href="mailto:federico.benelli@mi.unc.edu.ar"><i class="fa fa-envelope fa-lg"></i></a>
+                    
+                    <a class="btn btn-lg btn-primary" href="https://github.com/fedebenelli"><i class="fa fa-github fa-lg"></i></a>
+                    
+                    
+                    
+                    
+                    
+                    
+                </div></div>
+            </div>
+          </div>
+      </div>
+        <div class="row">
+          <hr>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Source Files</h3>
+              <ul><li><a href='sourcefile/augmented_lagrangian.f90.html'>augmented_lagrangian.f90</a></li><li><a href='sourcefile/bfgs.f90.html'>bfgs.f90</a></li><li><a href='sourcefile/bounded.f90.html'>bounded.f90</a></li><li><a href='sourcefile/bounded_levenberg_marquardt.f90.html'>bounded_levenberg_marquardt.f90</a></li><li><a href='sourcefile/brent.f90.html'>brent.f90</a></li><li><a href='sourcefile/cmaes.f90.html'>cmaes.f90</a></li><li><a href='sourcefile/conjugate_gradient.f90.html'>conjugate_gradient.f90</a></li><li><a href='sourcefile/constants.f90.html'>constants.f90</a></li><li><a href='sourcefile/constrained.f90.html'>constrained.f90</a></li><li><a href='sourcefile/derivative_free.f90.html'>derivative_free.f90</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/files.html"><em>All source files&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Modules</h3>
+              <ul><li><a href='module/fortimize.html'>ForTimize</a></li><li><a href='module/fortimize__bounded.html'>ForTimize__bounded</a></li><li><a href='module/fortimize__bounded_lbfgsb.html'>ForTimize__bounded_lbfgsb</a></li><li><a href='module/fortimize__constants.html'>ForTimize__constants</a></li><li><a href='module/fortimize__constrained.html'>ForTimize__constrained</a></li><li><a href='module/fortimize__constrained_augmented_lagrangian.html'>ForTimize__constrained_augmented_lagrangian</a></li><li><a href='module/fortimize__constrained_slsqp.html'>ForTimize__constrained_slsqp</a></li><li><a href='module/fortimize__derivative_free.html'>ForTimize__derivative_free</a></li><li><a href='module/fortimize__derivative_free_praxis.html'>ForTimize__derivative_free_praxis</a></li><li><a href='module/fortimize__derivative_free_prima.html'>ForTimize__derivative_free_prima</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/modules.html"><em>All modules&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Procedures</h3>
+              <ul><li><a href='proc/al_capabilities.html'>al_capabilities</a></li><li><a href='proc/al_name.html'>al_name</a></li><li><a href='proc/al_solve.html'>al_solve</a></li><li><a href='proc/backtracking.html'>backtracking</a></li><li><a href='proc/begin.html'>begin</a></li><li><a href='proc/bfgs_capabilities.html'>bfgs_capabilities</a></li><li><a href='proc/bfgs_name.html'>bfgs_name</a></li><li><a href='proc/bfgs_solve.html'>bfgs_solve</a></li><li><a href='proc/blm_capabilities.html'>blm_capabilities</a></li><li><a href='proc/blm_name.html'>blm_name</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/procedures.html"><em>All procedures&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Derived Types</h3>
+              <ul><li><a href='type/augmentedlagrangian.html'>AugmentedLagrangian</a></li><li><a href='type/bfgs.html'>BFGS</a></li><li><a href='type/bobyqa.html'>BOBYQA</a></li><li><a href='type/boundedlevenbergmarquardt.html'>BoundedLevenbergMarquardt</a></li><li><a href='type/brent.html'>Brent</a></li><li><a href='type/bridge~2.html'>Bridge</a></li><li><a href='type/bridge.html'>Bridge</a></li><li><a href='type/bridge~3.html'>Bridge</a></li><li><a href='type/capabilities.html'>Capabilities</a></li><li><a href='type/cmaes.html'>CMAES</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/types.html"><em>All derived types&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              ForTimize
+ was developed by Federico Benelli<br>              &copy; 2026 MPL
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-11-30 15:05 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>
