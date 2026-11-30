@@ -68,7 +68,7 @@ contains
       real(pr), allocatable :: r(:), rn(:), jac(:, :), a(:, :), af(:, :)
       real(pr), allocatable :: lb(:), ub(:), g(:), d(:), df(:), xn(:), s(:), dg(:)
       integer, allocatable :: idx(:)
-      real(pr) :: f, fn, lambda, nu, pred, rho
+      real(pr) :: f, fn, lambda, nu, pred, rho, amax
       integer :: n, m, iter, nf, i, small_steps
       logical :: ok, bounded, tiny_step
 
@@ -107,7 +107,8 @@ contains
 
          ! Damped Gauss-Newton step on the free variables, projected
          af = a(idx, idx)
-         dg = [(max(af(i, i), 1e-12_pr * maxval([(a(i, i), i = 1, n)]), tiny(1._pr)), i = 1, nf)]
+         amax = maxval([(a(i, i), i = 1, n)])
+         dg = [(max(af(i, i), 1e-12_pr * amax, tiny(1._pr)), i = 1, nf)]
          do i = 1, nf
             af(i, i) = af(i, i) + lambda * dg(i)
          end do

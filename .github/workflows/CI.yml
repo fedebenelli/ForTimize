@@ -39,31 +39,31 @@ jobs:
         fpm-version: 'v0.13.0'  # dependencies need fpm >= 0.12 (library type key)
 
     - name: Install gcovr
-      if: ${{ env.FC == 'gfortran' }}
+      if: ${{ matrix.toolchain.compiler == 'gcc' }}
       run: pip install gcovr
 
     - name: Run tests without coverage
-      if: ${{ env.FC != 'gfortran' }}
+      if: ${{ matrix.toolchain.compiler != 'gcc' }}
       run: |
-        fpm test --profile release --flag "-g" --compiler ${{ env.FC }} --c-compiler gcc
+        fpm test --profile release --flag "-g" --compiler ${{ steps.setup-fortran.outputs.fc }} --c-compiler gcc
 
     - name: Run tests with coverage
-      if: ${{ env.FC == 'gfortran' }}
+      if: ${{ matrix.toolchain.compiler == 'gcc' }}
       run: |
-        fpm test --profile debug --flag "-g -coverage" --compiler ${{ env.FC }} --c-compiler gcc
+        fpm test --profile debug --flag "-g -coverage" --compiler ${{ steps.setup-fortran.outputs.fc }} --c-compiler gcc
 
     - name: Run examples
       run: |
         for ex in example/*.f90; do
-          fpm run --example "$(basename "$ex" .f90)" --compiler ${{ env.FC }} --c-compiler gcc
+          fpm run --example "$(basename "$ex" .f90)" --compiler ${{ steps.setup-fortran.outputs.fc }} --c-compiler gcc
         done
 
     - name: Coverage
-      if: ${{ env.FC == 'gfortran' }}
+      if: ${{ matrix.toolchain.compiler == 'gcc' }}
       run: gcovr --exclude "build" --exclude "test" --exclude "example" --jacoco coverage.xml
 
     - name: Upload coverage reports to Codecov
-      if: ${{ env.FC == 'gfortran' && matrix.toolchain.version == 14 }}
+      if: ${{ matrix.toolchain.compiler == 'gcc' && matrix.toolchain.version == 14 }}
       uses: codecov/codecov-action@v4
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
