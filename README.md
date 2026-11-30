@@ -117,6 +117,7 @@ More examples are in the `example` directory (`fpm run --example <name>`).
 | `GoldenSection` | 1-D, bounded, also non-smooth | none |
 | `LBFGSB` | bounds | gradient |
 | `SLSQP` | bounds, equality and inequality constraints | gradient, constraint Jacobians |
+| `AugmentedLagrangian` | bounds, equality and inequality constraints; large problems (inner `LBFGSB` by default, any bounded optimizer) | those of the inner optimizer |
 | `LevenbergMarquardt` | least squares (`m >= n`) | Jacobian of the residuals |
 | `BOBYQA` | unconstrained or bounds | none |
 | `NEWUOA` | unconstrained | none |
