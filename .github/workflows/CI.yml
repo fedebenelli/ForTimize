@@ -1,27 +1,24 @@
 name: CI
-on: [push]
-
+on:
+  push:
+    branches: [master]
+  pull_request:
 
 jobs:
   tests_and_coverage:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        python-version: [3.9]
         toolchain:
-          - {compiler: gcc, version: 10}
-          - {compiler: gcc, version: 11}
           - {compiler: gcc, version: 12}
           - {compiler: gcc, version: 13}
+          - {compiler: gcc, version: 14}
           - {compiler: intel, version: '2024.1'}
-          - {compiler: intel, version: '2023.2'}
+          - {compiler: intel, version: '2025.0'}
     steps:
     - name: Checkout code
-      uses: actions/checkout@v2
-      with:
-        submodules: false
+      uses: actions/checkout@v4
 
     - name: Setup Fortran Compiler
       uses: fortran-lang/setup-fortran@v1
@@ -31,42 +28,43 @@ jobs:
         version: ${{ matrix.toolchain.version }}
 
     - name: Install Python
-      uses: actions/setup-python@v1 # Use pip to install latest CMake, & FORD/Jin2For, etc.
+      uses: actions/setup-python@v5
       with:
-        python-version: ${{ matrix.python-version }}
-
-    - name: Setup Graphviz
-      uses: ts-graphviz/setup-graphviz@v1
+        python-version: '3.12'
 
     - name: Setup Fortran Package Manager
-      uses: fortran-lang/setup-fpm@v4
+      uses: fortran-lang/setup-fpm@v12
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
+        fpm-version: 'v0.13.0'  # dependencies need fpm >= 0.12 (library type key)
 
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install ford numpy matplotlib gcovr numpy scipy
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-        sudo apt-get install libnlopt-dev
+    - name: Install gcovr
+      if: ${{ matrix.toolchain.compiler == 'gcc' }}
+      run: pip install gcovr
 
     - name: Run tests without coverage
-      if: ${{ env.FC != 'gfortran' }}
+      if: ${{ matrix.toolchain.compiler != 'gcc' }}
       run: |
-        fpm test --profile release --flag "-g" --compiler ${{ env.FC }} --c-compiler gcc
+        fpm test --profile release --flag "-g" --compiler ${{ steps.setup-fortran.outputs.fc }} --c-compiler gcc
 
     - name: Run tests with coverage
-      if: ${{ env.FC == 'gfortran' }}
+      if: ${{ matrix.toolchain.compiler == 'gcc' }}
       run: |
-        fpm test --profile release --flag "-g -coverage" --compiler ${{ env.FC }} --c-compiler gcc
+        fpm test --profile debug --flag "-g -coverage" --compiler ${{ steps.setup-fortran.outputs.fc }} --c-compiler gcc
+
+    - name: Run examples
+      run: |
+        for ex in example/*.f90; do
+          fpm run --example "$(basename "$ex" .f90)" --compiler ${{ steps.setup-fortran.outputs.fc }} --c-compiler gcc
+        done
 
     - name: Coverage
-      run: gcovr --exclude "build" --jacoco coverage.xml
-      if: ${{ env.FC == 'gfortran' }}
+      if: ${{ matrix.toolchain.compiler == 'gcc' }}
+      run: gcovr --exclude "build" --exclude "test" --exclude "example" --jacoco coverage.xml
 
     - name: Upload coverage reports to Codecov
-      if: ${{ env.FC == 'gfortran' }}
-      uses: codecov/codecov-action@v4.0.1
+      if: ${{ matrix.toolchain.compiler == 'gcc' && matrix.toolchain.version == 14 }}
+      uses: codecov/codecov-action@v4
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         slug: fedebenelli/ForTimize
