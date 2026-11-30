@@ -33,9 +33,10 @@ jobs:
         python-version: '3.12'
 
     - name: Setup Fortran Package Manager
-      uses: fortran-lang/setup-fpm@v7
+      uses: fortran-lang/setup-fpm@v12
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
+        fpm-version: 'v0.13.0'  # dependencies need fpm >= 0.12 (library type key)
 
     - name: Install gcovr
       if: ${{ env.FC == 'gfortran' }}
