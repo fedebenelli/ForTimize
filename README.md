@@ -131,6 +131,7 @@ More examples are in the `example` directory (`fpm run --example <name>`).
 | `GeneticAlgorithm` | global, finite bounds | none |
 | `SimulatedAnnealing` | global, finite bounds | none |
 | `CMAES` | global (IPOP-CMA-ES); bounds optional | none |
+| `DIRECT` | global, finite bounds; deterministic (DIRECT-L by default) | none |
 | `MultiStart` | global, finite bounds; whatever its local optimizer solves (by default also constraints) | those of the local optimizer |
 
 "Gradient" means the optimizer uses it: the gradient is computed by finite

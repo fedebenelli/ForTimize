@@ -71,7 +71,7 @@ program test_global
    use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_positive_inf
    use ForTimize, only: pr, Optimizer, OptimizeResult, RandomStream, &
       GlobalOptimizer, DifferentialEvolution, ParticleSwarm, GeneticAlgorithm, &
-      SimulatedAnnealing, MultiStart, CMAES, LSHADE, NelderMead, BOBYQA, minimize, &
+      SimulatedAnnealing, MultiStart, CMAES, LSHADE, DIRECT, NelderMead, BOBYQA, minimize, &
       STATUS_INVALID_INPUT, STATUS_STOPPED_BY_USER, STATUS_MAX_FEVALS, &
       STATUS_MAX_ITER
    use test_problems, only: Sphere, Rastrigin, rastrigin_problem, Ackley, &
@@ -87,6 +87,7 @@ program test_global
    type(MultiStart) :: ms
    type(CMAES) :: cma
    type(LSHADE) :: lsh
+   type(DIRECT) :: dir
 
    call random_stream()
    call global_minimum(de, "DifferentialEvolution")
@@ -109,6 +110,8 @@ program test_global
    call limits(ms, "MultiStart")
    call limits(cma, "CMAES")
    call limits(lsh, "LSHADE")
+   call limits(dir, "DIRECT-L")
+   call direct_checks()
    call cmaes_unbounded()
    call invalid()
    call strategies()
@@ -233,6 +236,47 @@ contains
          opt%polish = .true.
       end select
    end subroutine limits
+
+   subroutine direct_checks()
+      !! The minima of Rastrigin and Ackley are at the center of their
+      !! usual boxes, where DIRECT samples first, so shift the boxes
+      type(DIRECT) :: opt
+      type(Rastrigin) :: ras
+      type(Ackley) :: ack
+      type(OptimizeResult) :: res, res2
+      real(pr) :: x2(2), x3(3)
+      integer :: k
+
+      do k = 1, 2
+         opt%locally_biased = k == 1
+         ras = rastrigin_problem(2)
+         ras%lb = [-5.12_pr, -3._pr]
+         ras%ub = [3.7_pr, 5.12_pr]
+         x2 = [3._pr, 3._pr]
+         call minimize(ras, x2, res, opt)
+         call check(res%success, res%solver // " Rastrigin converged")
+         call check_close(x2, [0._pr, 0._pr], 1e-6_pr, res%solver // " Rastrigin solution")
+
+         ack = ackley_problem(3)
+         ack%lb = [-5._pr, -2.2_pr, -4._pr]
+         ack%ub = [3._pr, 5._pr, 4.7_pr]
+         x3 = [2.5_pr, 2.5_pr, 2.5_pr]
+         call minimize(ack, x3, res, opt)
+         call check(res%success, res%solver // " Ackley converged")
+         call check_close(x3, [0._pr, 0._pr, 0._pr], 1e-6_pr, res%solver // " Ackley solution")
+      end do
+      call check(res%solver == "DIRECT", "DIRECT name")
+
+      ! Deterministic: the seed does not matter
+      x2 = [3._pr, 3._pr]
+      opt%seed = 1
+      call minimize(ras, x2, res, opt)
+      x2 = [3._pr, 3._pr]
+      opt%seed = 2
+      call minimize(ras, x2, res2, opt)
+      call check(res%n_fevals == res2%n_fevals .and. all(res%x == res2%x), &
+         "DIRECT is deterministic")
+   end subroutine direct_checks
 
    subroutine cmaes_unbounded()
       !! CMA-ES does not need bounds; ill-conditioned valley in 10-D
