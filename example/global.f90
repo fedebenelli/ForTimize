@@ -28,7 +28,7 @@ end module rastrigin_problem
 program global
    use ForTimize, only: pr, minimize, Optimizer, OptimizeResult, BOBYQA, &
       DifferentialEvolution, ParticleSwarm, GeneticAlgorithm, &
-      SimulatedAnnealing, MultiStart
+      SimulatedAnnealing, MultiStart, CMAES
    use rastrigin_problem, only: Rastrigin
    implicit none
 
@@ -40,6 +40,7 @@ program global
    type(GeneticAlgorithm) :: ga
    type(SimulatedAnnealing) :: sa
    type(MultiStart) :: ms
+   type(CMAES) :: cma
 
    prob%lb = spread(-5.12_pr, 1, n)
    prob%ub = spread(5.12_pr, 1, n)
@@ -52,6 +53,7 @@ program global
    call run(ga)
    call run(sa)
    call run(ms)
+   call run(cma)
 
 contains
 

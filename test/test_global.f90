@@ -71,7 +71,7 @@ program test_global
    use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_positive_inf
    use ForTimize, only: pr, Optimizer, OptimizeResult, RandomStream, &
       GlobalOptimizer, DifferentialEvolution, ParticleSwarm, GeneticAlgorithm, &
-      SimulatedAnnealing, MultiStart, NelderMead, BOBYQA, minimize, &
+      SimulatedAnnealing, MultiStart, CMAES, NelderMead, BOBYQA, minimize, &
       STATUS_INVALID_INPUT, STATUS_STOPPED_BY_USER, STATUS_MAX_FEVALS, &
       STATUS_MAX_ITER
    use test_problems, only: Sphere, Rastrigin, rastrigin_problem, Ackley, &
@@ -85,6 +85,7 @@ program test_global
    type(GeneticAlgorithm) :: ga
    type(SimulatedAnnealing) :: sa
    type(MultiStart) :: ms
+   type(CMAES) :: cma
 
    call random_stream()
    call global_minimum(de, "DifferentialEvolution")
@@ -92,21 +93,26 @@ program test_global
    call global_minimum(ga, "GeneticAlgorithm")
    call global_minimum(sa, "SimulatedAnnealing")
    call global_minimum(ms, "MultiStart")
+   call global_minimum(cma, "CMAES")
    call reproducible(de, "DifferentialEvolution")
    call reproducible(pso, "ParticleSwarm")
    call reproducible(ga, "GeneticAlgorithm")
    call reproducible(sa, "SimulatedAnnealing")
+   call reproducible(cma, "CMAES")
    call limits(de, "DifferentialEvolution")
    call limits(pso, "ParticleSwarm")
    call limits(ga, "GeneticAlgorithm")
    call limits(sa, "SimulatedAnnealing")
    call limits(ms, "MultiStart")
+   call limits(cma, "CMAES")
+   call cmaes_unbounded()
    call invalid()
    call strategies()
    call multistart_options()
    call nested(de, de, "DifferentialEvolution")
    call nested(pso, pso, "ParticleSwarm")
    call nested(ms, ms, "MultiStart")
+   call nested(cma, cma, "CMAES")
    ! PIKAIA and the annealing code are not reentrant: they can only be
    ! nested inside a different optimizer
    call nested(de, ga, "GeneticAlgorithm")
@@ -223,6 +229,24 @@ contains
       end select
    end subroutine limits
 
+   subroutine cmaes_unbounded()
+      !! CMA-ES does not need bounds; ill-conditioned valley in 10-D
+      use test_problems, only: Rosenbrock
+      type(Rosenbrock) :: rosen
+      type(CMAES) :: opt
+      type(OptimizeResult) :: res
+      real(pr) :: x(10)
+      rosen%analytic = .false.
+      x = 0
+      opt%restarts = 0
+      opt%polish = .false.
+      opt%ftol = 1e-14_pr
+      call minimize(rosen, x, res, opt)
+      call check(res%success, "CMAES unbounded Rosenbrock converged")
+      call check_close(x, spread(1._pr, 1, 10), 1e-5_pr, "CMAES unbounded Rosenbrock")
+      call check(res%n_gevals == 0, "CMAES uses no gradients")
+   end subroutine cmaes_unbounded
+
    subroutine invalid()
       type(Sphere) :: sph
       type(OptimizeResult) :: res
@@ -314,6 +338,8 @@ contains
          inner%n_starts = 3
        type is (SimulatedAnnealing)
          inner%cycles = 1
+       type is (CMAES)
+         inner%restarts = 0
       end select
       select type (outer_opt)
        type is (MultiStart)

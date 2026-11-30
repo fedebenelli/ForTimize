@@ -52,11 +52,12 @@ calls it makes internally are not counted in `n_fevals`.
 
 ## Global optimization
 
-`DifferentialEvolution`, `ParticleSwarm`, `GeneticAlgorithm`,
+`CMAES`, `DifferentialEvolution`, `ParticleSwarm`, `GeneticAlgorithm`,
 `SimulatedAnnealing` and `MultiStart` extend `GlobalOptimizer`:
 
-- They need finite bounds `lb`/`ub`, which define the search region. The
-  initial `x` is used as one of the starting points.
+- They need finite bounds `lb`/`ub`, which define the search region, except
+  `CMAES`, for which bounds are optional. The initial `x` is used as one of
+  the starting points.
 - `seed` sets the random stream. The default seed is fixed, so a run is
   reproducible; change it for a different run. The in-house methods use
   their own generator and do not touch the intrinsic `random_number`.
