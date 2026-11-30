@@ -1,6 +1,6 @@
 module derivative_free_fixtures
    use ForTimize, only: pr, Problem, ConstrainedProblem, OptimizeResult, &
-      BOBYQA, minimize
+      BOBYQA, Praxis, minimize
    implicit none
 
    type, extends(ConstrainedProblem) :: Circle
@@ -22,6 +22,12 @@ module derivative_free_fixtures
    contains
       procedure :: f => outer_f
    end type Outer
+
+   type, extends(Problem) :: PraxisOuter
+      !! Same as `Outer`, with Praxis at both levels
+   contains
+      procedure :: f => praxis_outer_f
+   end type PraxisOuter
 
    type, extends(Problem) :: Stopper
       !! Sphere that stops after `stop_at` iterations.
@@ -69,6 +75,21 @@ contains
       fx = res%f + (x(1) - 3)**2
    end function outer_f
 
+   recursive function praxis_outer_f(self, x) result(fx)
+      class(PraxisOuter), intent(in out) :: self
+      real(pr), intent(in) :: x(:)
+      real(pr) :: fx
+      type(Inner) :: in
+      type(Praxis) :: opt
+      type(OptimizeResult) :: res
+      real(pr) :: y(2)
+      in%a = x(1)
+      y = [0._pr, 0.5_pr]
+      opt%xtol = 1e-10_pr
+      call minimize(in, y, res, opt)
+      fx = res%f + (x(1) - 3)**2
+   end function praxis_outer_f
+
    function stopper_f(self, x) result(fx)
       class(Stopper), intent(in out) :: self
       real(pr), intent(in) :: x(:)
@@ -88,11 +109,11 @@ end module derivative_free_fixtures
 program test_derivative_free
    !! PRIMA methods: BOBYQA, NEWUOA, UOBYQA and COBYLA.
    use ForTimize, only: pr, Optimizer, OptimizeResult, BOBYQA, NEWUOA, UOBYQA, &
-      COBYLA, NelderMead, minimize, STATUS_STOPPED_BY_USER, STATUS_MAX_ITER, &
-      STATUS_MAX_FEVALS
+      COBYLA, Praxis, NelderMead, minimize, STATUS_STOPPED_BY_USER, STATUS_MAX_ITER, &
+      STATUS_MAX_FEVALS, STATUS_INVALID_INPUT
    use test_problems, only: Rosenbrock, Beale, Sphere, HS071, hs071_problem, &
       hs071_fopt, hs071_xopt
-   use derivative_free_fixtures, only: Circle, Outer, Stopper
+   use derivative_free_fixtures, only: Circle, Outer, Stopper, PraxisOuter
    use testing, only: check, check_close, finish
    implicit none
 
@@ -100,10 +121,12 @@ program test_derivative_free
    type(NEWUOA) :: newu
    type(UOBYQA) :: uob
    type(COBYLA) :: cob
+   type(Praxis) :: prx
 
    call unconstrained(bob, "BOBYQA")
    call unconstrained(newu, "NEWUOA")
    call unconstrained(uob, "UOBYQA")
+   call praxis_checks()
    call bounded()
    call constrained()
    call limits()
@@ -205,6 +228,93 @@ contains
       call check(res%n_fevals <= 12, "PRIMA does not overshoot max_fevals")
       call check_close(res%f, prob%f(res%x), 0._pr, "PRIMA res%f is f(res%x)")
    end subroutine limits
+
+   subroutine praxis_checks()
+      type(Rosenbrock) :: rosen
+      type(Beale) :: bea
+      type(Sphere) :: sph
+      type(Stopper) :: stp
+      type(PraxisOuter) :: pout
+      type(Praxis) :: opt
+      type(OptimizeResult) :: res, res2
+      real(pr) :: x5(5), x1(1), x3(3), a(1), x2(2)
+      integer :: seed, n_ok
+
+      rosen%analytic = .false.
+      x2 = [-1.2_pr, 1._pr]
+      call minimize(rosen, x2, res, opt)
+      call check(res%success, "Praxis Rosenbrock converged")
+      call check_close(x2, [1._pr, 1._pr], 1e-6_pr, "Praxis Rosenbrock")
+      call check(res%n_fevals == 189, "Praxis Rosenbrock evaluations match Brent's code")
+
+      ! From (1, 1) the random steps of PRAXIS can send it into the
+      ! asymptotic valley of Beale (y -> 1, x -> -inf); from (2, 0.2) it
+      ! finds the minimum for every seed
+      n_ok = 0
+      do seed = 1, 10
+         opt%seed = seed
+         x2 = [2._pr, 0.2_pr]
+         call minimize(bea, x2, res, opt)
+         if (res%success .and. all(abs(x2 - [3._pr, 0.5_pr]) < 1e-6_pr)) n_ok = n_ok + 1
+      end do
+      call check(n_ok == 10, "Praxis Beale for every seed")
+      opt%seed = 42
+
+      x5 = [-1.2_pr, 1._pr, -1.2_pr, 1._pr, -1.2_pr]
+      opt%xtol = 1e-10_pr
+      call minimize(rosen, x5, res, opt)
+      call check(res%success, "Praxis 5-D Rosenbrock converged")
+      call check_close(x5, [1._pr, 1._pr, 1._pr, 1._pr, 1._pr], 1e-6_pr, "Praxis 5-D Rosenbrock")
+      call check_close(res%f, rosen%f(res%x), 0._pr, "Praxis res%f is f(res%x)")
+      call check(res%n_fevals == 577, "Praxis 5-D Rosenbrock evaluations match Brent's code")
+
+      x1 = [3._pr]
+      call minimize(sph, x1, res, opt)
+      call check(res%success, "Praxis 1-D converged")
+      call check_close(x1(1), 0._pr, 1e-8_pr, "Praxis 1-D")
+
+      sph%lb = [-1._pr]
+      sph%ub = [1._pr]
+      call minimize(sph, x1, res, opt)
+      call check(res%status == STATUS_INVALID_INPUT, "Praxis rejects bounds")
+
+      stp%stop_at = 2
+      x3 = [1._pr, 2._pr, 3._pr]
+      call minimize(stp, x3, res, opt)
+      call check(res%status == STATUS_STOPPED_BY_USER, "Praxis monitor stops")
+      call check(res%n_iter == 2, "Praxis stops at the requested iteration")
+
+      stp%stop_at = huge(1)
+      opt%max_iter = 1
+      x3 = [1._pr, 2._pr, 3._pr]
+      call minimize(stp, x3, res, opt)
+      call check(res%status == STATUS_MAX_ITER, "Praxis honours max_iter")
+
+      opt%max_iter = 10000
+      opt%max_fevals = 10
+      x3 = [1._pr, 2._pr, 3._pr]
+      call minimize(stp, x3, res, opt)
+      call check(res%status == STATUS_MAX_FEVALS, "Praxis honours max_fevals")
+      call check(res%n_fevals <= 10, "Praxis does not overshoot max_fevals")
+      call check_close(res%f, stp%f(res%x), 0._pr, "Praxis res%f is f(res%x) at the budget")
+
+      opt%max_fevals = huge(1)
+      x5 = [-1.2_pr, 1._pr, -1.2_pr, 1._pr, -1.2_pr]
+      opt%ill_conditioned = .true.
+      opt%scaling = 10
+      call minimize(rosen, x5, res, opt)
+      x5 = [-1.2_pr, 1._pr, -1.2_pr, 1._pr, -1.2_pr]
+      call minimize(rosen, x5, res2, opt)
+      call check(res%success, "Praxis with random steps and scaling converged")
+      call check_close(x5, [1._pr, 1._pr, 1._pr, 1._pr, 1._pr], 1e-6_pr, &
+         "Praxis with random steps and scaling")
+      call check(res%n_fevals == res2%n_fevals, "Praxis is reproducible")
+
+      a = 0
+      call minimize(pout, a, res, opt)
+      call check(res%success, "nested Praxis converges")
+      call check_close(a(1), 7._pr / 3._pr, 1e-5_pr, "nested Praxis solution")
+   end subroutine praxis_checks
 
    subroutine nested()
       type(Outer) :: prob

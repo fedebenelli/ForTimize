@@ -122,6 +122,7 @@ More examples are in the `example` directory (`fpm run --example <name>`).
 | `NEWUOA` | unconstrained | none |
 | `UOBYQA` | unconstrained, small size | none |
 | `COBYLA` | bounds, equality and inequality constraints | none |
+| `Praxis` | unconstrained | none |
 | `DifferentialEvolution` | global, finite bounds | none |
 | `ParticleSwarm` | global, finite bounds | none |
 | `GeneticAlgorithm` | global, finite bounds | none |
@@ -172,7 +173,9 @@ dependencies:
 
 `NelderMead` is adapted from John Burkardt's
 [ASA047](https://people.math.sc.edu/Burkardt/f_src/asa047/asa047.html)
-(GNU LGPL).
+(GNU LGPL), and `Praxis` (Brent's principal axis method) from his
+[PRAXIS](https://people.sc.fsu.edu/~jburkardt/f_src/praxis/praxis.html)
+translation of Brent's code (MIT).
 
 ## How to add an algorithm
 Extend `Optimizer` and implement `solve` and `capabilities`. `solve`
