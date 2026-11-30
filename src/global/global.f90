@@ -5,6 +5,7 @@ module ForTimize__global
    use ForTimize__global_particle_swarm, only: ParticleSwarm
    use ForTimize__global_multistart, only: MultiStart
    use ForTimize__global_cmaes, only: CMAES
+   use ForTimize__global_lshade, only: LSHADE
    use ForTimize__global_genetic_algorithm, only: GeneticAlgorithm
    use ForTimize__global_simulated_annealing, only: SimulatedAnnealing
    implicit none

@@ -13,7 +13,7 @@ module ForTimize__global_base
    private
 
    public :: GlobalOptimizer, global_capabilities, finite_bounds, &
-      latin_hypercube, polish_point
+      latin_hypercube, polish_point, sort_index
 
    type, abstract, extends(Optimizer) :: GlobalOptimizer
       !! Base of the stochastic global optimizers. They need finite bounds
@@ -100,4 +100,22 @@ contains
          fx = r%f
       end if
    end subroutine polish_point
+
+   pure function sort_index(f) result(idx)
+      !! Indices that sort `f` in increasing order (insertion sort)
+      real(pr), intent(in) :: f(:)
+      integer :: idx(size(f))
+      integer :: i, j, k
+      idx = [(i, i = 1, size(f))]
+      do i = 2, size(f)
+         k = idx(i)
+         j = i - 1
+         do while (j >= 1)
+            if (f(idx(j)) <= f(k)) exit
+            idx(j + 1) = idx(j)
+            j = j - 1
+         end do
+         idx(j + 1) = k
+      end do
+   end function sort_index
 end module ForTimize__global_base

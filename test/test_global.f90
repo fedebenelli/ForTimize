@@ -71,7 +71,7 @@ program test_global
    use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_positive_inf
    use ForTimize, only: pr, Optimizer, OptimizeResult, RandomStream, &
       GlobalOptimizer, DifferentialEvolution, ParticleSwarm, GeneticAlgorithm, &
-      SimulatedAnnealing, MultiStart, CMAES, NelderMead, BOBYQA, minimize, &
+      SimulatedAnnealing, MultiStart, CMAES, LSHADE, NelderMead, BOBYQA, minimize, &
       STATUS_INVALID_INPUT, STATUS_STOPPED_BY_USER, STATUS_MAX_FEVALS, &
       STATUS_MAX_ITER
    use test_problems, only: Sphere, Rastrigin, rastrigin_problem, Ackley, &
@@ -86,6 +86,7 @@ program test_global
    type(SimulatedAnnealing) :: sa
    type(MultiStart) :: ms
    type(CMAES) :: cma
+   type(LSHADE) :: lsh
 
    call random_stream()
    call global_minimum(de, "DifferentialEvolution")
@@ -94,17 +95,20 @@ program test_global
    call global_minimum(sa, "SimulatedAnnealing")
    call global_minimum(ms, "MultiStart")
    call global_minimum(cma, "CMAES")
+   call global_minimum(lsh, "LSHADE")
    call reproducible(de, "DifferentialEvolution")
    call reproducible(pso, "ParticleSwarm")
    call reproducible(ga, "GeneticAlgorithm")
    call reproducible(sa, "SimulatedAnnealing")
    call reproducible(cma, "CMAES")
+   call reproducible(lsh, "LSHADE")
    call limits(de, "DifferentialEvolution")
    call limits(pso, "ParticleSwarm")
    call limits(ga, "GeneticAlgorithm")
    call limits(sa, "SimulatedAnnealing")
    call limits(ms, "MultiStart")
    call limits(cma, "CMAES")
+   call limits(lsh, "LSHADE")
    call cmaes_unbounded()
    call invalid()
    call strategies()
@@ -113,6 +117,7 @@ program test_global
    call nested(pso, pso, "ParticleSwarm")
    call nested(ms, ms, "MultiStart")
    call nested(cma, cma, "CMAES")
+   call nested(lsh, lsh, "LSHADE")
    ! PIKAIA and the annealing code are not reentrant: they can only be
    ! nested inside a different optimizer
    call nested(de, ga, "GeneticAlgorithm")

@@ -124,6 +124,7 @@ More examples are in the `example` directory (`fpm run --example <name>`).
 | `COBYLA` | bounds, equality and inequality constraints | none |
 | `Praxis` | unconstrained | none |
 | `DifferentialEvolution` | global, finite bounds | none |
+| `LSHADE` | global, finite bounds (adaptive DE, CEC 2014 winner) | none |
 | `ParticleSwarm` | global, finite bounds | none |
 | `GeneticAlgorithm` | global, finite bounds | none |
 | `SimulatedAnnealing` | global, finite bounds | none |

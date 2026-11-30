@@ -18,7 +18,7 @@ module ForTimize__global_cmaes
    use ForTimize__optimizer, only: Capabilities
    use ForTimize__random, only: RandomStream
    use ForTimize__linalg, only: symmetric_eigen
-   use ForTimize__global_base, only: GlobalOptimizer, polish_point
+   use ForTimize__global_base, only: GlobalOptimizer, polish_point, sort_index
    use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
    implicit none
    private
@@ -333,23 +333,4 @@ contains
          v(i) = a(i, i)
       end do
    end function diag
-
-   pure function sort_index(f) result(idx)
-      !! Indices that sort `f` in increasing order (insertion sort; the
-      !! populations are small).
-      real(pr), intent(in) :: f(:)
-      integer :: idx(size(f))
-      integer :: i, j, k
-      idx = [(i, i = 1, size(f))]
-      do i = 2, size(f)
-         k = idx(i)
-         j = i - 1
-         do while (j >= 1)
-            if (f(idx(j)) <= f(k)) exit
-            idx(j + 1) = idx(j)
-            j = j - 1
-         end do
-         idx(j + 1) = k
-      end do
-   end function sort_index
 end module ForTimize__global_cmaes

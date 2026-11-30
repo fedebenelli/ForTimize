@@ -52,7 +52,7 @@ calls it makes internally are not counted in `n_fevals`.
 
 ## Global optimization
 
-`CMAES`, `DifferentialEvolution`, `ParticleSwarm`, `GeneticAlgorithm`,
+`CMAES`, `LSHADE`, `DifferentialEvolution`, `ParticleSwarm`, `GeneticAlgorithm`,
 `SimulatedAnnealing` and `MultiStart` extend `GlobalOptimizer`:
 
 - They need finite bounds `lb`/`ub`, which define the search region, except
